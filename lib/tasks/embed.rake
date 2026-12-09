@@ -1,6 +1,7 @@
 namespace :embed do
   require 'uri'
   require 'open-uri'
+  require 'cgi'
   require "nokogiri"
   require "ferrum"
 
@@ -9,8 +10,11 @@ namespace :embed do
     open(ARGV[3], "r+") {|f|
       f.flock(File::LOCK_EX)
       body = f.read
-      body = body.force_encoding(Encoding::UTF_8).gsub(/\[embed:(.*)\]/) do |tmp|
-        get_embed(get_meta($1))
+      body = body.force_encoding(Encoding::UTF_8).gsub(/\[embed:((?:\\[\[\]]|[^\]\n])*)\]/) do
+        url, title = Regexp.last_match(1).split('|', 2).map(&:strip)
+        meta = get_meta(url)
+        meta[:title] = CGI.escapeHTML(title.gsub(/\\([\[\]])/, '\1')) if title && !title.empty?
+        get_embed(meta)
       end
       f.rewind
       f.puts body

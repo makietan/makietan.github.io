@@ -59,6 +59,12 @@
       "ai-tech-writing-guideline": {
         "severity": "info"
       }
+    },
+    "ja-no-successive-word": {
+      "allowSymbol": true
+    },
+    "ja-technical-writing/ja-no-successive-word": {
+      "allowSymbol": true
     }
   }
 }
