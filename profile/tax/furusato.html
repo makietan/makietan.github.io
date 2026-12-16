@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ふるさと納税 日本地図マップ（2014–2026）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
+    }
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    .map-svg:active {
+      cursor: grabbing;
+    }
+    .pref-path {
+      transition: fill 0.2s ease, stroke-width 0.15s ease;
+    }
+    .pref-path:hover {
+      stroke: #0f172a;
+      stroke-width: 1.4px;
+    }
+    .muni-bubble {
+      transition: r 0.2s ease, opacity 0.2s ease, stroke-width 0.15s ease;
+      cursor: pointer;
+    }
+    .muni-bubble:hover {
+      stroke: #0f172a !important;
+      stroke-width: 2.2px !important;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="w-full mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          🗾
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">ふるさと納税 日本地図マップ</h1>
+          <p class="text-xs text-slate-500">2014年〜2026年 寄付実績の地理的可視化（全69件・37自治体・22都道府県）</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="自治体・都道府県を検索..."
+            class="pl-8 pr-7 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white w-44 sm:w-52 transition"
+          />
+          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold" title="検索クリア">✕</button>
+        </div>
+
+        <select id="yearSelect" class="py-1.5 px-3 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-slate-700">
+          <option value="ALL">全期間（2014–2026）</option>
+        </select>
+
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-medium">
+          <button data-layer="both" class="layer-btn px-2.5 py-1 rounded-md bg-white text-emerald-700 shadow-sm">両方</button>
+          <button data-layer="pref" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">都道府県</button>
+          <button data-layer="muni" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900">自治体ピン</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full mx-auto px-4 sm:px-6 py-3 flex-1 flex flex-col gap-3">
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">合計寄付額</div>
+        <div id="kpiTotalAmount" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
+        <div id="kpiTotalSub" class="text-xs text-emerald-600 mt-0.5 font-medium">-</div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">寄付回数</div>
+        <div id="kpiCount" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
+        <div id="kpiAvgAmount" class="text-xs text-slate-500 mt-0.5">-</div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">寄付先エリア</div>
+        <div id="kpiAreas" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
+        <div id="kpiAreaSub" class="text-xs text-slate-500 mt-0.5">全国47都道府県中</div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">最多・最高額自治体</div>
+        <div id="kpiTopMuni" class="text-base sm:text-lg font-bold text-slate-900 mt-1 truncate">-</div>
+        <div id="kpiTopMuniSub" class="text-xs text-amber-600 mt-0.5 font-medium">-</div>
+      </div>
+    </section>
+
+    <!-- Map + Side Panel -->
+    <div class="flex flex-col lg:flex-row gap-4 flex-1 min-h-0">
+      <!-- Map Card -->
+      <section class="flex-1 min-w-0 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+        <!-- Map Toolbar -->
+        <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-slate-500 font-medium mr-1">エリア移動:</span>
+            <button data-region="all" class="region-btn px-2 py-1 rounded-md bg-emerald-600 text-white font-medium">全国</button>
+            <button data-region="hokkaido" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">北海道</button>
+            <button data-region="tohoku" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">東北</button>
+            <button data-region="kanto" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">関東</button>
+            <button data-region="chubu" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">中部</button>
+            <button data-region="kansai" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">関西</button>
+            <button data-region="chushikoku" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">中四国</button>
+            <button data-region="kyushu" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">九州</button>
+            <button data-region="okinawa" class="region-btn px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">沖縄</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="okinawaModeBtn" class="px-2 h-7 rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px] font-medium" title="クリックで沖縄の表示方法を切替">沖縄: 自動</button>
+            <button id="zoomInBtn" class="w-7 h-7 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm" title="拡大">+</button>
+            <button id="zoomOutBtn" class="w-7 h-7 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm" title="縮小">−</button>
+            <button id="resetFilterBtn" class="hidden px-2.5 h-7 rounded-md bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100 text-xs font-medium">選択解除</button>
+          </div>
+        </div>
+
+        <!-- Map Container -->
+        <div id="mapContainer" class="relative w-full h-[460px] sm:h-[560px] lg:flex-1 lg:min-h-[620px] bg-sky-50/40 select-none overflow-hidden">
+          <div id="mapLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-white/85 z-10">
+            <div class="w-8 h-8 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"></div>
+            <p class="text-xs text-slate-500 mt-2 font-medium">日本地図データを読み込み中...</p>
+          </div>
+          <div id="mapError" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-white/95 z-10 p-6 text-center">
+            <p class="text-sm font-semibold text-rose-600">地図データの読み込みに失敗しました</p>
+            <p class="text-xs text-slate-500 mt-1">ネットワーク接続をご確認のうえ再試行してください。</p>
+            <button id="retryMapBtn" class="mt-3 px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">再読み込み</button>
+          </div>
+          <svg id="japanMap" class="map-svg"></svg>
+
+          <!-- Legend -->
+          <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl p-2.5 shadow-sm text-[11px] max-w-[230px]">
+            <div class="font-semibold text-slate-700 mb-1.5">凡例</div>
+            <div class="flex items-center gap-1.5 mb-1.5">
+              <span class="text-slate-500">都道府県別:</span>
+              <div class="flex items-center gap-0.5">
+                <span class="w-3 h-2.5 rounded-xs bg-slate-200 inline-block" title="0円"></span>
+                <span class="w-3 h-2.5 rounded-xs bg-emerald-200 inline-block"></span>
+                <span class="w-3 h-2.5 rounded-xs bg-emerald-400 inline-block"></span>
+                <span class="w-3 h-2.5 rounded-xs bg-emerald-600 inline-block"></span>
+                <span class="w-3 h-2.5 rounded-xs bg-emerald-800 inline-block"></span>
+              </div>
+              <span class="text-slate-400">少→多</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-600">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 border border-white shadow-xs inline-block"></span>
+                市区町村
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 border border-white shadow-xs inline-block"></span>
+                県庁直接
+              </span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-1">※円の大きさは寄付額に比例 / クリックで詳細表示</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side Panel -->
+      <aside class="w-full lg:w-[350px] xl:w-[390px] 2xl:w-[420px] shrink-0 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden h-[540px] lg:h-[calc(100vh-175px)] lg:min-h-[665px]">
+        <!-- Selection Banner -->
+        <div id="selectionBanner" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold text-amber-700">選択中の地域</div>
+            <div id="selectionTitle" class="text-sm font-bold text-slate-900 truncate">-</div>
+          </div>
+          <button id="clearSelectionBtn" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 text-xs font-medium hover:bg-amber-100 shrink-0">解除</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-4 border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+          <button data-tab="muni" class="tab-btn py-2.5 text-emerald-700 border-b-2 border-emerald-600 bg-white">自治体別</button>
+          <button data-tab="pref" class="tab-btn py-2.5 text-slate-500 hover:text-slate-800">都道府県別</button>
+          <button data-tab="trend" class="tab-btn py-2.5 text-slate-500 hover:text-slate-800">年別推移</button>
+          <button data-tab="history" class="tab-btn py-2.5 text-slate-500 hover:text-slate-800">履歴一覧</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-3.5">
+          <!-- Tab: Municipalities -->
+          <div id="tab-muni" class="tab-panel space-y-2"></div>
+
+          <!-- Tab: Prefectures -->
+          <div id="tab-pref" class="tab-panel hidden space-y-2"></div>
+
+          <!-- Tab: Trend -->
+          <div id="tab-trend" class="tab-panel hidden space-y-4">
+            <div class="text-xs font-semibold text-slate-600">年別 寄付額の推移（全期間）</div>
+            <div class="relative h-64 w-full">
+              <canvas id="trendChart"></canvas>
+            </div>
+            <div id="trendTable" class="divide-y divide-slate-100 text-xs"></div>
+          </div>
+
+          <!-- Tab: History -->
+          <div id="tab-history" class="tab-panel hidden space-y-2"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Tooltip -->
+  <div id="tooltip" class="fixed pointer-events-none opacity-0 bg-slate-900/95 text-white px-3 py-2 rounded-lg shadow-lg text-xs z-50 transition-opacity duration-100 max-w-xs"></div>
+
+  <script>
+    // 1. Raw donation records (69 entries, 2014-2026)
+    const RAW_DONATIONS = [
+      { raw: "大阪府富田林市", amount: 10000, date: "2014/12/25 00:00（木）" },
+      { raw: "大阪府泉佐野市", amount: 10000, date: "2014/12/24 00:00（水）" },
+      { raw: "兵庫県三田市", amount: 30000, date: "2014/11/30 00:00（日）" },
+      { raw: "大阪府 泉佐野市", amount: 5000, date: "2015/12/25 13:43（金）" },
+      { raw: "宮崎県 日南市", amount: 10000, date: "2015/12/20 01:25（日）" },
+      { raw: "北海道 士幌町", amount: 10000, date: "2015/11/16 16:29（月）" },
+      { raw: "三重県 多気町", amount: 10000, date: "2015/11/13 18:09（金）" },
+      { raw: "山口県 阿武町", amount: 10000, date: "2015/10/09 17:53（金）" },
+      { raw: "千葉県市川市寄附金（ふるさと納税）", amount: 10000, date: "2015/04/15 00:00（水）" },
+      { raw: "兵庫県 三田市", amount: 30000, date: "2015/04/07 13:01（火）" },
+      { raw: "埼玉県 飯能市", amount: 10000, date: "2016/12/26 00:35（月）" },
+      { raw: "埼玉県 飯能市", amount: 10000, date: "2016/12/26 00:31（月）" },
+      { raw: "山形県 庄内町", amount: 10000, date: "2016/12/26 00:20（月）" },
+      { raw: "北海道 根室市", amount: 20000, date: "2016/12/10 00:55（土）" },
+      { raw: "兵庫県 三田市", amount: 10000, date: "2016/11/11 22:18（金）" },
+      { raw: "山梨県 甲州市", amount: 5000, date: "2016/03/31 12:59（木）" },
+      { raw: "山形県 庄内町", amount: 10000, date: "2016/01/08 17:55（金）" },
+      { raw: "埼玉県 飯能市", amount: 30000, date: "2017/12/26 13:50（火）" },
+      { raw: "神奈川県 厚木市", amount: 30000, date: "2017/06/25 19:20（日）" },
+      { raw: "山形県 西川町", amount: 10000, date: "2017/06/25 18:43（日）" },
+      { raw: "兵庫県 三田市", amount: 10000, date: "2017/06/25 18:36（日）" },
+      { raw: "埼玉県 飯能市", amount: 20000, date: "2018/12/24 13:01（月）" },
+      { raw: "埼玉県 飯能市", amount: 15000, date: "2018/11/24 19:43（土）" },
+      { raw: "福井県 坂井市", amount: 10000, date: "2018/11/24 19:34（土）" },
+      { raw: "兵庫県 三田市", amount: 20000, date: "2018/11/24 19:24（土）" },
+      { raw: "愛媛県 西条市", amount: 10000, date: "2018/04/30 20:05（月）" },
+      { raw: "千葉県 長生村", amount: 10000, date: "2018/03/29 23:37（木）" },
+      { raw: "山形県 大蔵村", amount: 10000, date: "2018/03/29 23:23（木）" },
+      { raw: "神奈川県 厚木市", amount: 12000, date: "2019/12/26 00:39（木）" },
+      { raw: "岩手県 大槌町", amount: 10000, date: "2019/12/26 00:05（木）" },
+      { raw: "埼玉県 飯能市", amount: 17000, date: "2019/12/04 00:46（水）" },
+      { raw: "埼玉県 飯能市", amount: 33000, date: "2019/12/04 00:46（水）" },
+      { raw: "鳥取県 湯梨浜町", amount: 10000, date: "2019/12/04 00:28（水）" },
+      { raw: "兵庫県 三田市", amount: 20000, date: "2019/04/15 14:39（月）" },
+      { raw: "北海道 弟子屈町", amount: 15000, date: "2020/11/28 00:00（土）" },
+      { raw: "北海道 弟子屈町", amount: 15000, date: "2020/11/28 00:00（土）" },
+      { raw: "埼玉県 飯能市", amount: 20000, date: "2020/11/09 00:00（月）" },
+      { raw: "埼玉県 飯能市", amount: 17000, date: "2020/11/09 00:00（月）" },
+      { raw: "兵庫県 三田市", amount: 20000, date: "2020/11/09 00:00（月）" },
+      { raw: "兵庫県 三田市", amount: 20000, date: "2021/12/23 00:00（木）" },
+      { raw: "山梨県 韮崎市", amount: 30000, date: "2021/11/20 00:00（土）" },
+      { raw: "東京都 小金井市", amount: 10000, date: "2021/11/19 00:00（金）" },
+      { raw: "埼玉県 飯能市", amount: 15000, date: "2021/08/18 00:00（水）" },
+      { raw: "埼玉県 飯能市", amount: 10000, date: "2021/01/31 00:00（日）" },
+      { raw: "新潟県 三条市", amount: 15000, date: "2022/12/23 00:00（金）" },
+      { raw: "埼玉県 飯能市", amount: 70000, date: "2022/12/23 00:00（金）" },
+      { raw: "岩手県 宮古市", amount: 10000, date: "2022/12/04 00:00（日）" },
+      { raw: "兵庫県 三田市", amount: 20000, date: "2022/08/09 00:00（火）" },
+      { raw: "岩手県 花巻市", amount: 12000, date: "2023/12/31 00:00（日）" },
+      { raw: "岩手県 花巻市", amount: 8000, date: "2023/12/31 00:00（日）" },
+      { raw: "岡山県 和気町", amount: 9000, date: "2023/11/08 00:00（水）" },
+      { raw: "岡山県 和気町", amount: 10000, date: "2023/11/08 00:00（水）" },
+      { raw: "埼玉県 飯能市", amount: 20000, date: "2023/11/08 00:00（水）" },
+      { raw: "兵庫県 三田市", amount: 13000, date: "2024/12/22 00:00（日）" },
+      { raw: "熊本県 人吉市", amount: 15000, date: "2024/11/30 00:00（土）" },
+      { raw: "北海道 弟子屈町", amount: 14000, date: "2024/11/24 00:00（日）" },
+      { raw: "福岡県 大川市", amount: 5000, date: "2024/11/14 00:00（木）" },
+      { raw: "岩手県 花巻市", amount: 10000, date: "2024/11/09 00:00（土）" },
+      { raw: "兵庫県", amount: 10000, date: "2025/05/08 00:00（木）" },
+      { raw: "熊本県 水上村", amount: 28000, date: "2025/09/01 00:00（月）" },
+      { raw: "栃木県 栃木市", amount: 15000, date: "2025/11/05 00:00（水）" },
+      { raw: "北海道 別海町", amount: 15000, date: "2025/11/05 00:00（水）" },
+      { raw: "兵庫県 三田市", amount: 14000, date: "2026/11/18 00:00（水）" },
+      { raw: "北海道 釧路市", amount: 26000, date: "2026/11/18 00:00（水）" },
+      { raw: "北海道 釧路市", amount: 15000, date: "2026/11/18 00:00（水）" },
+      { raw: "新潟県 三条市", amount: 15000, date: "2026/11/06 00:00（金）" },
+      { raw: "山梨県", amount: 15000, date: "2026/05/08 00:00（金）" },
+      { raw: "宮城県 多賀城市", amount: 15000, date: "2026/05/08 00:00（金）" },
+      { raw: "新潟県 上越市", amount: 25000, date: "2026/12/16 00:00（水）" }
+    ];
+
+    // 2. Verified coordinates for all 37 municipalities / prefectural offices
+    const MUNI_COORDS = {
+      "埼玉県 飯能市": { lat: 35.855731, lng: 139.327734, isPrefDirect: false },
+      "兵庫県 三田市": { lat: 34.889996, lng: 135.225453, isPrefDirect: false },
+      "北海道 弟子屈町": { lat: 43.485348, lng: 144.459221, isPrefDirect: false },
+      "神奈川県 厚木市": { lat: 35.443060, lng: 139.362500, isPrefDirect: false },
+      "北海道 釧路市": { lat: 42.984854, lng: 144.381356, isPrefDirect: false },
+      "山梨県 韮崎市": { lat: 35.708890, lng: 138.446390, isPrefDirect: false },
+      "新潟県 三条市": { lat: 37.636768, lng: 138.961689, isPrefDirect: false },
+      "岩手県 花巻市": { lat: 39.388578, lng: 141.116645, isPrefDirect: false },
+      "熊本県 水上村": { lat: 32.314342, lng: 131.009546, isPrefDirect: false },
+      "新潟県 上越市": { lat: 37.147848, lng: 138.236080, isPrefDirect: false },
+      "山形県 庄内町": { lat: 38.849915, lng: 139.904745, isPrefDirect: false },
+      "北海道 根室市": { lat: 43.330076, lng: 145.582790, isPrefDirect: false },
+      "岡山県 和気町": { lat: 34.802776, lng: 134.157501, isPrefDirect: false },
+      "大阪府 泉佐野市": { lat: 34.406848, lng: 135.327337, isPrefDirect: false },
+      "熊本県 人吉市": { lat: 32.210041, lng: 130.762554, isPrefDirect: false },
+      "栃木県 栃木市": { lat: 36.382380, lng: 139.734081, isPrefDirect: false },
+      "北海道 別海町": { lat: 43.393787, lng: 145.117271, isPrefDirect: false },
+      "山梨県（県庁・直接）": { lat: 35.664108, lng: 138.568455, isPrefDirect: true },
+      "宮城県 多賀城市": { lat: 38.293839, lng: 141.004225, isPrefDirect: false },
+      "大阪府 富田林市": { lat: 34.499527, lng: 135.597128, isPrefDirect: false },
+      "宮崎県 日南市": { lat: 31.601932, lng: 131.378728, isPrefDirect: false },
+      "北海道 士幌町": { lat: 43.168027, lng: 143.241377, isPrefDirect: false },
+      "三重県 多気町": { lat: 34.496110, lng: 136.546110, isPrefDirect: false },
+      "山口県 阿武町": { lat: 34.503335, lng: 131.471399, isPrefDirect: false },
+      "千葉県 市川市": { lat: 35.713610, lng: 139.928060, isPrefDirect: false },
+      "山形県 西川町": { lat: 38.426499, lng: 140.147347, isPrefDirect: false },
+      "福井県 坂井市": { lat: 36.166940, lng: 136.231670, isPrefDirect: false },
+      "愛媛県 西条市": { lat: 33.919511, lng: 133.181170, isPrefDirect: false },
+      "千葉県 長生村": { lat: 35.412184, lng: 140.354060, isPrefDirect: false },
+      "山形県 大蔵村": { lat: 38.704182, lng: 140.230374, isPrefDirect: false },
+      "岩手県 大槌町": { lat: 39.358231, lng: 141.899422, isPrefDirect: false },
+      "鳥取県 湯梨浜町": { lat: 35.489959, lng: 133.864781, isPrefDirect: false },
+      "東京都 小金井市": { lat: 35.699473, lng: 139.502992, isPrefDirect: false },
+      "岩手県 宮古市": { lat: 39.644274, lng: 141.959060, isPrefDirect: false },
+      "兵庫県（県庁・直接）": { lat: 34.691257, lng: 135.183078, isPrefDirect: true },
+      "山梨県 甲州市": { lat: 35.704316, lng: 138.729404, isPrefDirect: false },
+      "福岡県 大川市": { lat: 33.206594, lng: 130.383958, isPrefDirect: false }
+    };
+
+    const PREFECTURES = [
+      "北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県",
+      "茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県",
+      "新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県",
+      "静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県",
+      "奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県",
+      "徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県",
+      "熊本県","大分県","宮崎県","鹿児島県","沖縄県"
+    ];
+
+    function normalizeRecord(item) {
+      const cleaned = item.raw.replace(/寄附金（ふるさと納税）/g, "").replace(/[\s　]+/g, "");
+      let pref = "";
+      let muni = "";
+      for (const p of PREFECTURES) {
+        if (cleaned.startsWith(p)) {
+          pref = p;
+          muni = cleaned.slice(p.length);
+          break;
+        }
+      }
+      const label = muni ? `${pref} ${muni}` : `${pref}（県庁・直接）`;
+      const year = parseInt(item.date.slice(0, 4), 10);
+      const sortKey = item.date.slice(0, 16);
+      return {
+        ...item,
+        pref,
+        muni: muni || "（県庁・直接）",
+        label,
+        year,
+        sortKey
+      };
+    }
+
+    const DONATIONS = RAW_DONATIONS.map(normalizeRecord).sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+    const YEARS = Array.from(new Set(DONATIONS.map(d => d.year))).sort((a, b) => b - a);
+
+    // App State
+    const state = {
+      year: "ALL",
+      search: "",
+      layer: "both", // "both" | "pref" | "muni"
+      selectedType: null, // null | "pref" | "muni"
+      selectedKey: null,
+      activeTab: "muni",
+      activeRegion: "all",
+      okinawaMode: "auto", // "auto" | "inset" | "actual"
+      currentZoomK: 1
+    };
+
+    // Map globals
+    let svg, gMap, gPrefs, gOkinawa, gBubbles, projection, pathGenerator, okinawaProjection, okinawaPathGenerator, okinawaFeature = null, okinawaInsetRect = null, zoomBehavior, geoFeatures = [];
+    let mapWidth = 800, mapHeight = 600;
+    let trendChartInstance = null;
+
+    const tooltip = d3.select("#tooltip");
+
+    // Populate year select
+    const yearSelect = document.getElementById("yearSelect");
+    YEARS.forEach(y => {
+      const opt = document.createElement("option");
+      opt.value = String(y);
+      opt.textContent = `${y}年`;
+      yearSelect.appendChild(opt);
+    });
+
+    function getFilteredDonations() {
+      const q = state.search.trim().toLowerCase();
+      return DONATIONS.filter(d => {
+        if (state.year !== "ALL" && d.year !== Number(state.year)) return false;
+        if (q && !d.label.toLowerCase().includes(q) && !d.pref.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function aggregateData(records) {
+      const prefMap = new Map();
+      const muniMap = new Map();
+
+      for (const r of records) {
+        if (!prefMap.has(r.pref)) {
+          prefMap.set(r.pref, { pref: r.pref, amount: 0, count: 0, munis: new Set(), items: [] });
+        }
+        const pObj = prefMap.get(r.pref);
+        pObj.amount += r.amount;
+        pObj.count += 1;
+        pObj.munis.add(r.label);
+        pObj.items.push(r);
+
+        if (!muniMap.has(r.label)) {
+          const coord = MUNI_COORDS[r.label];
+          muniMap.set(r.label, {
+            label: r.label,
+            pref: r.pref,
+            muni: r.muni,
+            amount: 0,
+            count: 0,
+            lat: coord ? coord.lat : null,
+            lng: coord ? coord.lng : null,
+            isPrefDirect: coord ? coord.isPrefDirect : false,
+            items: []
+          });
+        }
+        const mObj = muniMap.get(r.label);
+        mObj.amount += r.amount;
+        mObj.count += 1;
+        mObj.items.push(r);
+      }
+
+      return { prefMap, muniMap };
+    }
+
+    function formatYen(val) {
+      return val.toLocaleString("ja-JP") + "円";
+    }
+
+    function updateKPIs(records, prefMap, muniMap) {
+      const totalAmt = records.reduce((s, r) => s + r.amount, 0);
+      const count = records.length;
+      const avg = count > 0 ? Math.round(totalAmt / count) : 0;
+
+      document.getElementById("kpiTotalAmount").textContent = formatYen(totalAmt);
+      document.getElementById("kpiTotalSub").textContent = state.year === "ALL" ? "2014–2026年 累計" : `${state.year}年 合計`;
+      document.getElementById("kpiCount").textContent = `${count}回`;
+      document.getElementById("kpiAvgAmount").textContent = count > 0 ? `平均 ${formatYen(avg)} / 回` : "該当データなし";
+      document.getElementById("kpiAreas").textContent = `${muniMap.size}自治体 / ${prefMap.size}都道府県`;
+      document.getElementById("kpiAreaSub").textContent = `カバー率 ${Math.round((prefMap.size / 47) * 100)}%（47都道府県中）`;
+
+      const topMuni = Array.from(muniMap.values()).sort((a, b) => b.amount - a.amount)[0];
+      if (topMuni) {
+        document.getElementById("kpiTopMuni").textContent = topMuni.label;
+        document.getElementById("kpiTopMuniSub").textContent = `${formatYen(topMuni.amount)}（${topMuni.count}回）`;
+      } else {
+        document.getElementById("kpiTopMuni").textContent = "-";
+        document.getElementById("kpiTopMuniSub").textContent = "該当なし";
+      }
+    }
+
+    function updateSelectionBanner() {
+      const banner = document.getElementById("selectionBanner");
+      const resetBtn = document.getElementById("resetFilterBtn");
+      if (state.selectedKey) {
+        banner.classList.remove("hidden");
+        resetBtn.classList.remove("hidden");
+        document.getElementById("selectionTitle").textContent =
+          state.selectedType === "pref" ? `${state.selectedKey}（都道府県）` : state.selectedKey;
+      } else {
+        banner.classList.add("hidden");
+        resetBtn.classList.add("hidden");
+      }
+    }
+
+    function renderSidePanels(records, prefMap, muniMap) {
+      updateSelectionBanner();
+
+      const displayRecords = state.selectedKey
+        ? records.filter(r => state.selectedType === "pref" ? r.pref === state.selectedKey : r.label === state.selectedKey)
+        : records;
+
+      // 1. Municipality ranking
+      const muniList = Array.from(muniMap.values()).sort((a, b) => b.amount - a.amount);
+      const maxMuniAmt = muniList.length > 0 ? muniList[0].amount : 1;
+      const muniPanel = document.getElementById("tab-muni");
+      if (muniList.length === 0) {
+        muniPanel.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">条件に一致する自治体はありません</div>`;
+      } else {
+        muniPanel.innerHTML = muniList.map((m, idx) => {
+          const pct = Math.max(4, Math.round((m.amount / maxMuniAmt) * 100));
+          const isSel = state.selectedType === "muni" && state.selectedKey === m.label;
+          const badge = m.isPrefDirect
+            ? `<span class="ml-1.5 px-1.5 py-0.5 text-[10px] rounded bg-rose-100 text-rose-700 font-medium">県庁</span>`
+            : "";
+          return `
+            <button data-select-muni="${m.label}" class="w-full text-left p-2.5 rounded-xl border transition ${isSel ? "border-amber-400 bg-amber-50/70 shadow-xs" : "border-slate-100 hover:border-emerald-200 hover:bg-slate-50"}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="font-semibold text-slate-800 truncate flex items-center">
+                  <span class="inline-block w-5 text-slate-400 font-bold tabular-nums">${idx + 1}.</span>
+                  <span>${m.label}</span>${badge}
+                </div>
+                <div class="font-bold text-slate-900 shrink-0 tabular-nums">${formatYen(m.amount)}</div>
+              </div>
+              <div class="mt-1.5 flex items-center gap-2">
+                <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full ${m.isPrefDirect ? "bg-rose-500" : "bg-amber-500"} rounded-full" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-[11px] text-slate-500 tabular-nums shrink-0">${m.count}回</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      // 2. Prefecture ranking
+      const prefList = Array.from(prefMap.values()).sort((a, b) => b.amount - a.amount);
+      const maxPrefAmt = prefList.length > 0 ? prefList[0].amount : 1;
+      const prefPanel = document.getElementById("tab-pref");
+      if (prefList.length === 0) {
+        prefPanel.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">条件に一致する都道府県はありません</div>`;
+      } else {
+        prefPanel.innerHTML = prefList.map((p, idx) => {
+          const pct = Math.max(4, Math.round((p.amount / maxPrefAmt) * 100));
+          const isSel = state.selectedType === "pref" && state.selectedKey === p.pref;
+          return `
+            <button data-select-pref="${p.pref}" class="w-full text-left p-2.5 rounded-xl border transition ${isSel ? "border-emerald-500 bg-emerald-50/70 shadow-xs" : "border-slate-100 hover:border-emerald-200 hover:bg-slate-50"}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="font-semibold text-slate-800">
+                  <span class="inline-block w-5 text-slate-400 font-bold tabular-nums">${idx + 1}.</span>
+                  ${p.pref}
+                  <span class="text-[11px] font-normal text-slate-500 ml-1">(${p.munis.size}自治体)</span>
+                </div>
+                <div class="font-bold text-slate-900 tabular-nums">${formatYen(p.amount)}</div>
+              </div>
+              <div class="mt-1.5 flex items-center gap-2">
+                <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-600 rounded-full" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-[11px] text-slate-500 tabular-nums shrink-0">${p.count}回</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      // 3. History list
+      const historyPanel = document.getElementById("tab-history");
+      if (displayRecords.length === 0) {
+        historyPanel.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">該当する寄付履歴はありません</div>`;
+      } else {
+        historyPanel.innerHTML = `
+          <div class="text-[11px] text-slate-500 mb-2 flex justify-between items-center">
+            <span>表示件数: <strong>${displayRecords.length}件</strong></span>
+            <span>合計: <strong>${formatYen(displayRecords.reduce((s, r) => s + r.amount, 0))}</strong></span>
+          </div>
+          <div class="divide-y divide-slate-100 border border-slate-100 rounded-xl overflow-hidden">
+            ${displayRecords.map(r => `
+              <div class="px-3 py-2 flex items-center justify-between gap-2 hover:bg-slate-50 text-xs">
+                <div class="min-w-0">
+                  <div class="font-semibold text-slate-800 truncate">${r.label}</div>
+                  <div class="text-[11px] text-slate-400 tabular-nums">${r.date}</div>
+                </div>
+                <div class="font-bold text-emerald-700 shrink-0 tabular-nums">${formatYen(r.amount)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function renderTrendChart() {
+      const yearTotals = new Map();
+      YEARS.slice().sort((a, b) => a - b).forEach(y => yearTotals.set(y, { amount: 0, count: 0 }));
+      DONATIONS.forEach(d => {
+        const obj = yearTotals.get(d.year);
+        obj.amount += d.amount;
+        obj.count += 1;
+      });
+
+      const labels = Array.from(yearTotals.keys()).map(y => `${y}`);
+      const amounts = Array.from(yearTotals.values()).map(v => v.amount);
+      const counts = Array.from(yearTotals.values()).map(v => v.count);
+
+      const ctx = document.getElementById("trendChart").getContext("2d");
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "寄付額（円）",
+            data: amounts,
+            backgroundColor: labels.map(y => state.year === y ? "#d97706" : "#059669"),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => `寄付額: ${c.raw.toLocaleString()}円（${counts[c.dataIndex]}回）`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: v => (v / 10000) + "万",
+                font: { size: 10 }
+              }
+            },
+            x: {
+              ticks: { font: { size: 10 } }
+            }
+          }
+        }
+      });
+
+      const trendTable = document.getElementById("trendTable");
+      trendTable.innerHTML = Array.from(yearTotals.entries()).reverse().map(([y, v]) => `
+        <div class="py-1.5 px-2 flex items-center justify-between hover:bg-slate-50 cursor-pointer rounded" data-select-year="${y}">
+          <span class="font-semibold text-slate-700">${y}年</span>
+          <span class="text-slate-500">${v.count}回</span>
+          <span class="font-bold text-slate-900 tabular-nums">${formatYen(v.amount)}</span>
+        </div>
+      `).join("");
+    }
+
+    function isWideScreenForActualOkinawa() {
+      return mapWidth >= 1050 && mapHeight >= 640;
+    }
+
+    function shouldShowOkinawaInset() {
+      if (state.okinawaMode === "inset") return true;
+      if (state.okinawaMode === "actual") return false;
+      // auto: hide inset on wide screens or when zoomed in
+      if (isWideScreenForActualOkinawa()) return false;
+      return state.currentZoomK < 1.35;
+    }
+
+    function updateOkinawaModeLabel() {
+      const btn = document.getElementById("okinawaModeBtn");
+      if (!btn) return;
+      const labelMap = {
+        auto: shouldShowOkinawaInset() ? "沖縄: 自動(枠)" : "沖縄: 自動(実位置)",
+        inset: "沖縄: 拡大枠",
+        actual: "沖縄: 実位置"
+      };
+      btn.textContent = labelMap[state.okinawaMode];
+    }
+
+    function fitMapProjections() {
+      if (!projection) return;
+      const useActualFit = state.okinawaMode === "actual" || (state.okinawaMode === "auto" && isWideScreenForActualOkinawa());
+
+      if (geoFeatures.length) {
+        const fitTarget = useActualFit
+          ? { type: "FeatureCollection", features: geoFeatures }
+          : { type: "FeatureCollection", features: geoFeatures.filter(d => d.properties.nam_ja !== "沖縄県") };
+        projection.fitExtent([[20, 20], [mapWidth - 20, mapHeight - 20]], fitTarget);
+
+        const insetW = Math.min(170, Math.max(115, mapWidth * 0.2));
+        const insetH = Math.min(130, Math.max(92, mapHeight * 0.22));
+        okinawaInsetRect = { x: 16, y: 16, w: insetW, h: insetH };
+        if (gOkinawa) {
+          gOkinawa.select("rect").attr("width", insetW).attr("height", insetH);
+        }
+        if (okinawaFeature && okinawaProjection) {
+          okinawaProjection.fitExtent(
+            [
+              [okinawaInsetRect.x + 8, okinawaInsetRect.y + 20],
+              [okinawaInsetRect.x + insetW - 8, okinawaInsetRect.y + insetH - 8]
+            ],
+            okinawaFeature
+          );
+        }
+      } else {
+        const coords = useActualFit
+          ? [[123.5, 24.2], [146.2, 45.6]]
+          : [[128.5, 30.5], [146.2, 45.6]];
+        const japanBounds = {
+          type: "Feature",
+          geometry: { type: "MultiPoint", coordinates: coords }
+        };
+        projection.fitExtent([[32, 32], [mapWidth - 32, mapHeight - 32]], japanBounds);
+        const graticule = d3.geoGraticule().extent(useActualFit ? [[122, 24], [147, 46]] : [[128, 30], [147, 46]]).step([2, 2]);
+        gPrefs.select("path.graticule-path").datum(graticule()).attr("d", pathGenerator);
+      }
+      updateOkinawaModeLabel();
+    }
+
+    function renderMap(prefMap, muniMap) {
+      if (!projection) return;
+
+      const prefAmounts = Array.from(prefMap.values()).map(d => d.amount);
+      const minPref = d3.min(prefAmounts) || 5000;
+      const maxPref = d3.max(prefAmounts) || 100000;
+
+      const colorScale = d3.scaleSequentialLog()
+        .domain([Math.max(1000, minPref), Math.max(minPref + 1000, maxPref)])
+        .interpolator(d3.interpolateYlGn);
+
+      const showPrefColor = state.layer === "both" || state.layer === "pref";
+      const showBubbles = state.layer === "both" || state.layer === "muni";
+
+      const showInset = shouldShowOkinawaInset();
+      updateOkinawaModeLabel();
+      if (gOkinawa) {
+        gOkinawa.style("display", showInset ? null : "none");
+      }
+
+      // Draw prefectures (hide actual Okinawa only when inset is active)
+      gPrefs.selectAll("path.pref-path")
+        .data(geoFeatures, d => d.properties.nam_ja)
+        .join("path")
+        .attr("class", "pref-path")
+        .attr("d", pathGenerator)
+        .style("display", d => (showInset && d.properties.nam_ja === "沖縄県") ? "none" : null)
+        .attr("fill", d => {
+          const name = d.properties.nam_ja;
+          const pData = prefMap.get(name);
+          if (!showPrefColor) return "#f1f5f9";
+          if (!pData) return "#e2e8f0";
+          return colorScale(pData.amount);
+        })
+        .attr("stroke", d => {
+          if (state.selectedType === "pref" && state.selectedKey === d.properties.nam_ja) return "#d97706";
+          return "#ffffff";
+        })
+        .attr("stroke-width", d => {
+          if (state.selectedType === "pref" && state.selectedKey === d.properties.nam_ja) return 2;
+          return 0.8;
+        })
+        .on("mousemove", (event, d) => {
+          const name = d.properties.nam_ja;
+          const pData = prefMap.get(name);
+          const html = pData
+            ? `<div class="font-bold text-emerald-300">${name}</div>
+               <div class="mt-0.5">合計: <strong>${formatYen(pData.amount)}</strong>（${pData.count}回）</div>
+               <div class="text-slate-300 text-[11px] mt-0.5">${pData.munis.size}自治体: ${Array.from(pData.munis).map(m => m.replace(name + " ", "")).join("・")}</div>`
+            : `<div class="font-semibold">${name}</div><div class="text-slate-400">寄付実績なし</div>`;
+          tooltip.style("opacity", 1)
+            .style("left", (event.clientX + 14) + "px")
+            .style("top", (event.clientY + 14) + "px")
+            .html(html);
+        })
+        .on("mouseleave", () => tooltip.style("opacity", 0))
+        .on("click", (event, d) => {
+          const name = d.properties.nam_ja;
+          if (!prefMap.has(name)) return;
+          if (state.selectedType === "pref" && state.selectedKey === name) {
+            state.selectedType = null;
+            state.selectedKey = null;
+          } else {
+            state.selectedType = "pref";
+            state.selectedKey = name;
+            state.activeTab = "history";
+            switchTab("history");
+          }
+          updateAll();
+        });
+
+      // Draw Okinawa inset if available
+      if (gOkinawa && okinawaFeature && okinawaPathGenerator) {
+        gOkinawa.selectAll("path.okinawa-path")
+          .data([okinawaFeature])
+          .join("path")
+          .attr("class", "pref-path okinawa-path")
+          .attr("d", okinawaPathGenerator)
+          .attr("fill", d => {
+            const name = d.properties.nam_ja;
+            const pData = prefMap.get(name);
+            if (!showPrefColor) return "#f1f5f9";
+            if (!pData) return "#e2e8f0";
+            return colorScale(pData.amount);
+          })
+          .attr("stroke", d => {
+            if (state.selectedType === "pref" && state.selectedKey === d.properties.nam_ja) return "#d97706";
+            return "#ffffff";
+          })
+          .attr("stroke-width", d => {
+            if (state.selectedType === "pref" && state.selectedKey === d.properties.nam_ja) return 2;
+            return 0.8;
+          })
+          .on("mousemove", (event, d) => {
+            const name = d.properties.nam_ja;
+            const pData = prefMap.get(name);
+            const html = pData
+              ? `<div class="font-bold text-emerald-300">${name}</div>
+                 <div class="mt-0.5">合計: <strong>${formatYen(pData.amount)}</strong>（${pData.count}回）</div>`
+              : `<div class="font-semibold">${name}</div><div class="text-slate-400">寄付実績なし</div>`;
+            tooltip.style("opacity", 1)
+              .style("left", (event.clientX + 14) + "px")
+              .style("top", (event.clientY + 14) + "px")
+              .html(html);
+          })
+          .on("mouseleave", () => tooltip.style("opacity", 0))
+          .on("click", (event, d) => {
+            const name = d.properties.nam_ja;
+            if (!prefMap.has(name)) return;
+            if (state.selectedType === "pref" && state.selectedKey === name) {
+              state.selectedType = null;
+              state.selectedKey = null;
+            } else {
+              state.selectedType = "pref";
+              state.selectedKey = name;
+              state.activeTab = "history";
+              switchTab("history");
+            }
+            updateAll();
+          });
+      }
+
+      // Draw municipality bubbles
+      const muniArray = showBubbles
+        ? Array.from(muniMap.values()).filter(m => m.lat != null && m.lng != null).sort((a, b) => b.amount - a.amount)
+        : [];
+
+      const maxMuni = d3.max(muniArray, d => d.amount) || 100000;
+      const rScale = d3.scaleSqrt().domain([0, maxMuni]).range([3, 18]);
+
+      gBubbles.selectAll("circle.muni-bubble")
+        .data(muniArray, d => d.label)
+        .join("circle")
+        .attr("class", "muni-bubble")
+        .attr("cx", d => projection([d.lng, d.lat])[0])
+        .attr("cy", d => projection([d.lng, d.lat])[1])
+        .attr("r", d => Math.max(4.5, rScale(d.amount)))
+        .attr("fill", d => d.isPrefDirect ? "#f43f5e" : "#f59e0b")
+        .attr("fill-opacity", d => {
+          if (state.selectedKey) {
+            const match = state.selectedType === "muni" ? state.selectedKey === d.label : state.selectedKey === d.pref;
+            return match ? 0.95 : 0.25;
+          }
+          return 0.85;
+        })
+        .attr("stroke", d => {
+          if (state.selectedType === "muni" && state.selectedKey === d.label) return "#0f172a";
+          return "#ffffff";
+        })
+        .attr("stroke-width", d => {
+          if (state.selectedType === "muni" && state.selectedKey === d.label) return 2.5;
+          return 1.3;
+        })
+        .on("mousemove", (event, d) => {
+          event.stopPropagation();
+          const latest = d.items[0]?.date?.slice(0, 10) || "";
+          tooltip.style("opacity", 1)
+            .style("left", (event.clientX + 14) + "px")
+            .style("top", (event.clientY + 14) + "px")
+            .html(`
+              <div class="font-bold text-amber-300">${d.label}</div>
+              <div class="mt-0.5">寄付総額: <strong>${formatYen(d.amount)}</strong></div>
+              <div class="text-slate-300 text-[11px]">回数: ${d.count}回 / 最新: ${latest}</div>
+            `);
+        })
+        .on("mouseleave", () => tooltip.style("opacity", 0))
+        .on("click", (event, d) => {
+          event.stopPropagation();
+          if (state.selectedType === "muni" && state.selectedKey === d.label) {
+            state.selectedType = null;
+            state.selectedKey = null;
+          } else {
+            state.selectedType = "muni";
+            state.selectedKey = d.label;
+            state.activeTab = "history";
+            switchTab("history");
+          }
+          updateAll();
+        });
+    }
+
+    function updateAll() {
+      const records = getFilteredDonations();
+      const { prefMap, muniMap } = aggregateData(records);
+      updateKPIs(records, prefMap, muniMap);
+      renderSidePanels(records, prefMap, muniMap);
+      renderMap(prefMap, muniMap);
+      if (state.activeTab === "trend") renderTrendChart();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("text-emerald-700", active);
+        btn.classList.toggle("border-b-2", active);
+        btn.classList.toggle("border-emerald-600", active);
+        btn.classList.toggle("bg-white", active);
+        btn.classList.toggle("text-slate-500", !active);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+      if (tabName === "trend") renderTrendChart();
+    }
+
+    function zoomToRegion(region) {
+      state.activeRegion = region;
+      document.querySelectorAll(".region-btn").forEach(btn => {
+        const active = btn.dataset.region === region;
+        btn.classList.toggle("bg-emerald-600", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("border-slate-200", !active);
+        btn.classList.toggle("text-slate-700", !active);
+      });
+
+      if (!svg || !projection) return;
+      const centers = {
+        all: null,
+        hokkaido: { lng: 142.8, lat: 43.3, scale: 3.1 },
+        tohoku: { lng: 140.6, lat: 39.2, scale: 3.6 },
+        kanto: { lng: 139.6, lat: 35.9, scale: 5.5 },
+        chubu: { lng: 137.8, lat: 36.6, scale: 4.0 },
+        kansai: { lng: 135.3, lat: 34.7, scale: 5.5 },
+        chushikoku: { lng: 133.0, lat: 34.4, scale: 4.5 },
+        kyushu: { lng: 130.9, lat: 32.5, scale: 4.3 },
+        okinawa: { isOkinawaInset: true }
+      };
+
+      const cfg = centers[region];
+      if (!cfg) {
+        svg.transition().duration(500).call(zoomBehavior.transform, d3.zoomIdentity);
+        return;
+      }
+      if (cfg.isOkinawaInset) {
+        if (shouldShowOkinawaInset() && okinawaInsetRect && state.okinawaMode === "inset") {
+          const cx = okinawaInsetRect.x + okinawaInsetRect.w / 2;
+          const cy = okinawaInsetRect.y + okinawaInsetRect.h / 2;
+          const transform = d3.zoomIdentity
+            .translate(mapWidth / 2, mapHeight / 2)
+            .scale(3.2)
+            .translate(-cx, -cy);
+          svg.transition().duration(550).call(zoomBehavior.transform, transform);
+        } else {
+          const [ox, oy] = projection([127.68, 26.21]);
+          const transform = d3.zoomIdentity
+            .translate(mapWidth / 2, mapHeight / 2)
+            .scale(4.2)
+            .translate(-ox, -oy);
+          svg.transition().duration(550).call(zoomBehavior.transform, transform);
+        }
+        return;
+      }
+      const [px, py] = projection([cfg.lng, cfg.lat]);
+      const transform = d3.zoomIdentity
+        .translate(mapWidth / 2, mapHeight / 2)
+        .scale(cfg.scale)
+        .translate(-px, -py);
+      svg.transition().duration(550).call(zoomBehavior.transform, transform);
+    }
+
+    async function loadJapanMap() {
+      const loader = document.getElementById("mapLoader");
+      const errBox = document.getElementById("mapError");
+      loader.classList.remove("hidden");
+      errBox.classList.add("hidden");
+
+      const urls = [
+        "https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson",
+        "https://raw.githubusercontent.com/dataofjapan/land/master/japan.topojson"
+      ];
+
+      let topo = null;
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            topo = await resp.json();
+            break;
+          }
+        } catch (e) {
+          // try fallback
+        }
+      }
+
+      const container = document.getElementById("mapContainer");
+      mapWidth = container.clientWidth || 720;
+      mapHeight = container.clientHeight || 560;
+
+      svg = d3.select("#japanMap")
+        .attr("viewBox", `0 0 ${mapWidth} ${mapHeight}`)
+        .attr("preserveAspectRatio", "xMidYMid meet");
+
+      svg.selectAll("*").remove();
+      gMap = svg.append("g");
+      gPrefs = gMap.append("g");
+      gOkinawa = gMap.append("g");
+      gBubbles = gMap.append("g");
+
+      const insetW = Math.min(160, Math.max(115, mapWidth * 0.22));
+      const insetH = Math.min(125, Math.max(92, mapHeight * 0.22));
+      okinawaInsetRect = { x: 16, y: 16, w: insetW, h: insetH };
+
+      // Draw Okinawa inset frame
+      gOkinawa.append("rect")
+        .attr("x", okinawaInsetRect.x)
+        .attr("y", okinawaInsetRect.y)
+        .attr("width", okinawaInsetRect.w)
+        .attr("height", okinawaInsetRect.h)
+        .attr("rx", 8)
+        .attr("fill", "#f8fafc")
+        .attr("fill-opacity", 0.92)
+        .attr("stroke", "#94a3b8")
+        .attr("stroke-width", 1)
+        .attr("stroke-dasharray", "4,3");
+
+      gOkinawa.append("text")
+        .attr("x", okinawaInsetRect.x + 8)
+        .attr("y", okinawaInsetRect.y + 15)
+        .attr("font-size", "10px")
+        .attr("font-weight", "600")
+        .attr("fill", "#475569")
+        .text("沖縄県（拡大枠）");
+
+      if (!topo) {
+        geoFeatures = [];
+        okinawaFeature = null;
+        const japanBounds = {
+          type: "Feature",
+          geometry: {
+            type: "MultiPoint",
+            coordinates: [[128.5, 30.5], [146.2, 45.6]]
+          }
+        };
+        projection = d3.geoMercator().fitExtent([[32, 32], [mapWidth - 32, mapHeight - 32]], japanBounds);
+        pathGenerator = d3.geoPath().projection(projection);
+        const graticule = d3.geoGraticule().extent([[128, 30], [147, 46]]).step([2, 2]);
+        gPrefs.append("path")
+          .attr("class", "graticule-path")
+          .datum(graticule())
+          .attr("d", pathGenerator)
+          .attr("fill", "none")
+          .attr("stroke", "#cbd5e1")
+          .attr("stroke-width", 0.6)
+          .attr("stroke-dasharray", "3,3");
+      } else {
+        const objKey = Object.keys(topo.objects)[0];
+        const geo = topojson.feature(topo, topo.objects[objKey]);
+        geoFeatures = geo.features;
+        okinawaFeature = geoFeatures.find(d => d.properties.nam_ja === "沖縄県") || null;
+        const mainGeo = {
+          type: "FeatureCollection",
+          features: geoFeatures.filter(d => d.properties.nam_ja !== "沖縄県")
+        };
+        projection = d3.geoMercator().fitExtent([[20, 20], [mapWidth - 20, mapHeight - 20]], mainGeo);
+        pathGenerator = d3.geoPath().projection(projection);
+
+        if (okinawaFeature) {
+          okinawaProjection = d3.geoMercator().fitExtent(
+            [
+              [okinawaInsetRect.x + 8, okinawaInsetRect.y + 20],
+              [okinawaInsetRect.x + okinawaInsetRect.w - 8, okinawaInsetRect.y + okinawaInsetRect.h - 8]
+            ],
+            okinawaFeature
+          );
+          okinawaPathGenerator = d3.geoPath().projection(okinawaProjection);
+        }
+      }
+
+      zoomBehavior = d3.zoom()
+        .scaleExtent([1, 14])
+        .on("zoom", (event) => {
+          gMap.attr("transform", event.transform);
+          const k = event.transform.k;
+          const prevShowInset = shouldShowOkinawaInset();
+          state.currentZoomK = k;
+          const nextShowInset = shouldShowOkinawaInset();
+          if (prevShowInset !== nextShowInset) {
+            if (gOkinawa) gOkinawa.style("display", nextShowInset ? null : "none");
+            gPrefs.selectAll("path.pref-path")
+              .style("display", d => (nextShowInset && d.properties.nam_ja === "沖縄県") ? "none" : null);
+            updateOkinawaModeLabel();
+          }
+          gBubbles.selectAll("circle.muni-bubble")
+            .attr("stroke-width", d => {
+              const base = (state.selectedType === "muni" && state.selectedKey === d.label) ? 2.5 : 1.3;
+              return base / Math.sqrt(k);
+            });
+        });
+
+      fitMapProjections();
+      svg.call(zoomBehavior);
+      loader.classList.add("hidden");
+      updateAll();
+    }
+
+    // Event bindings
+    yearSelect.addEventListener("change", (e) => {
+      state.year = e.target.value;
+      updateAll();
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !state.search);
+      updateAll();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      updateAll();
+    });
+
+    document.querySelectorAll(".layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.layer = btn.dataset.layer;
+        document.querySelectorAll(".layer-btn").forEach(b => {
+          const active = b.dataset.layer === state.layer;
+          b.classList.toggle("bg-white", active);
+          b.classList.toggle("text-emerald-700", active);
+          b.classList.toggle("shadow-sm", active);
+          b.classList.toggle("text-slate-600", !active);
+        });
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".region-btn").forEach(btn => {
+      btn.addEventListener("click", () => zoomToRegion(btn.dataset.region));
+    });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      if (svg && zoomBehavior) svg.transition().duration(300).call(zoomBehavior.scaleBy, 1.6);
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      if (svg && zoomBehavior) svg.transition().duration(300).call(zoomBehavior.scaleBy, 0.65);
+    });
+
+    function clearSelection() {
+      state.selectedType = null;
+      state.selectedKey = null;
+      updateAll();
+    }
+    document.getElementById("clearSelectionBtn").addEventListener("click", clearSelection);
+    document.getElementById("resetFilterBtn").addEventListener("click", clearSelection);
+    document.getElementById("retryMapBtn").addEventListener("click", loadJapanMap);
+
+    // Delegate clicks inside side panels
+    document.getElementById("tab-muni").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select-muni]");
+      if (!btn) return;
+      const key = btn.dataset.selectMuni;
+      if (state.selectedType === "muni" && state.selectedKey === key) {
+        clearSelection();
+      } else {
+        state.selectedType = "muni";
+        state.selectedKey = key;
+        const coord = MUNI_COORDS[key];
+        if (coord && svg && projection) {
+          const [px, py] = projection([coord.lng, coord.lat]);
+          const t = d3.zoomIdentity.translate(mapWidth / 2, mapHeight / 2).scale(4.5).translate(-px, -py);
+          svg.transition().duration(500).call(zoomBehavior.transform, t);
+        }
+        updateAll();
+      }
+    });
+
+    document.getElementById("tab-pref").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-select-pref]");
+      if (!btn) return;
+      const key = btn.dataset.selectPref;
+      if (state.selectedType === "pref" && state.selectedKey === key) {
+        clearSelection();
+      } else {
+        state.selectedType = "pref";
+        state.selectedKey = key;
+        updateAll();
+      }
+    });
+
+    document.getElementById("trendTable").addEventListener("click", (e) => {
+      const row = e.target.closest("[data-select-year]");
+      if (!row) return;
+      const y = row.dataset.selectYear;
+      state.year = state.year === y ? "ALL" : y;
+      yearSelect.value = state.year;
+      updateAll();
+    });
+
+    // Refit map on window resize
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!svg || !projection) return;
+        const container = document.getElementById("mapContainer");
+        const newW = container.clientWidth;
+        const newH = container.clientHeight;
+        if (!newW || !newH || (newW === mapWidth && newH === mapHeight)) return;
+        mapWidth = newW;
+        mapHeight = newH;
+        svg.attr("viewBox", `0 0 ${mapWidth} ${mapHeight}`);
+
+        fitMapProjections();
+        updateAll();
+      }, 150);
+    });
+
+    document.getElementById("okinawaModeBtn").addEventListener("click", () => {
+      const order = ["auto", "inset", "actual"];
+      const next = order[(order.indexOf(state.okinawaMode) + 1) % order.length];
+      state.okinawaMode = next;
+      fitMapProjections();
+      updateAll();
+    });
+
+    // Initialize
+    updateAll();
+    loadJapanMap();
+  </script>
+</body>
+</html>
