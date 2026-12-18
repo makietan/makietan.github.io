@@ -1,4 +1,252 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-17T20:06:19+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">git オブジェクトサイズ上位 5 件を確認</title><link href="https://makietan.github.io/tech/2026/12/17/report.html" rel="alternate" type="text/html" title="git オブジェクトサイズ上位 5 件を確認" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/17/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/17/report.html"><![CDATA[<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git rev-list <span class="nt">--objects</span> <span class="nt">--all</span> | git cat-file <span class="nt">--batch-check</span><span class="o">=</span><span class="s1">'%(objecttype) %(objectname) %(objectsize) %(rest)'</span> | <span class="nb">grep </span>blob | <span class="nb">sort</span> <span class="nt">-k3</span> <span class="nt">-n</span> <span class="nt">-r</span> | <span class="nb">head</span> <span class="nt">-n</span> 5 
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-18T18:17:39+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">未訪問のちゃん系ラーメンのリスト</title><link href="https://makietan.github.io/gourmet/2026/12/18/report.html" rel="alternate" type="text/html" title="未訪問のちゃん系ラーメンのリスト" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/18/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/18/report.html"><![CDATA[<p>行ったことないのは26店舗。</p>
+
+<p>昨日の18時くらいに調べたので、営業時間外とかはそこが基準となっている。</p>
+
+<h3 id="全26店舗-片道運賃料金順-比較一覧">全26店舗 片道運賃・料金順 比較一覧</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>店舗名</th>
+      <th>最寄駅・所在地</th>
+      <th>片道運賃・料金</th>
+      <th>出発駅・所要時間・乗換</th>
+      <th>営業時間・本日の可否（木曜19時発）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>新橋はるちゃんラーメン</strong></td>
+      <td>新橋駅</td>
+      <td><strong>0円</strong>（徒歩）</td>
+      <td>徒歩</td>
+      <td><strong>× 閉店済み</strong>（火〜土 10:00〜18:00、スープ切れ次第終了／別サイトでは11:00〜14:00記載）</td>
+    </tr>
+    <tr>
+      <td><strong>新橋ニューともちん</strong></td>
+      <td>新橋駅（新橋駅前ビル1号館B1F）</td>
+      <td><strong>0円</strong>（徒歩）</td>
+      <td>徒歩</td>
+      <td><strong>× 閉店済み</strong>（月〜金 8:00〜15:00、土日定休）</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン東高円寺店</strong></td>
+      <td>東高円寺駅（110m）</td>
+      <td><strong>209円</strong>（210円）</td>
+      <td>虎ノ門発 21分・乗換1回／新橋発（逆区間表示）24分・乗換1回</td>
+      <td><strong>◎ 24時間営業</strong>・無休</td>
+    </tr>
+    <tr>
+      <td><strong>新橋ニューともちん 蒲田西口駅前店</strong></td>
+      <td>JR蒲田駅西口（59m）</td>
+      <td><strong>253円</strong>（260円）</td>
+      <td>新橋発（所要時間未取得）</td>
+      <td><strong>◎ 24時間営業</strong>・無休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン西船橋駅ロータリー店</strong></td>
+      <td>西船橋駅（139m）</td>
+      <td><strong>293円</strong>（300円）</td>
+      <td>新橋発 39分・乗換1回</td>
+      <td><strong>○ 8:00〜翌8:00</strong></td>
+    </tr>
+    <tr>
+      <td><strong>下北沢なおちゃんラーメン</strong></td>
+      <td>下北沢駅（徒歩1分）</td>
+      <td>虎ノ門発 <strong>318円</strong>（320円）<br /><br />新橋発 <strong>345円</strong>（350円）</td>
+      <td>虎ノ門発 21分・乗換1回<br /><br />新橋発 31分・乗換2回</td>
+      <td><strong>× 本日定休日</strong>（木曜・第1/第3水曜定休／通常12:00〜16:00・18:00〜22:30）</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 本八幡店</strong></td>
+      <td>本八幡駅（新宿線／JR・京成八幡駅徒歩2分）</td>
+      <td><strong>325円</strong>（330円）<br /><br />※別経路 341円（350円）</td>
+      <td>新橋発 42分（341円経路は38分）</td>
+      <td><strong>○ 8:00〜翌8:00</strong>（2026年11月25日開店）</td>
+    </tr>
+    <tr>
+      <td><strong>高円寺ともちんラーメン</strong></td>
+      <td>高円寺駅</td>
+      <td><strong>341円</strong>（350円）</td>
+      <td>新橋発 31分・乗換1回</td>
+      <td><strong>○ 月〜金 10:00〜16:00・18:00〜22:00</strong>（不定休あり）</td>
+    </tr>
+    <tr>
+      <td><strong>新橋ニューともちん 川崎駅前店</strong></td>
+      <td>川崎駅</td>
+      <td><strong>341円</strong>（350円）</td>
+      <td>新橋発 15分・乗換なし</td>
+      <td><strong>◎ 全日 7:00〜29:00</strong></td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン川崎大宮町店</strong></td>
+      <td>JR川崎駅中央西口（378m）</td>
+      <td><strong>341円</strong>（350円）</td>
+      <td>新橋発 15分・乗換なし</td>
+      <td><strong>◎ 8:00〜翌8:00</strong></td>
+    </tr>
+    <tr>
+      <td><strong>川口トラちゃんラーメン</strong></td>
+      <td>川口駅（248m）</td>
+      <td><strong>341円</strong>（350円）</td>
+      <td>新橋発 27分〜32分</td>
+      <td><strong>○ 11:00〜23:00</strong>・定休日なし</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン青物横丁店</strong></td>
+      <td>京急青物横丁駅（81m）</td>
+      <td><strong>349円</strong>（350円）<br /><br />※別経路 358円（360円）</td>
+      <td>新橋発 21分（358円経路は19分）</td>
+      <td><strong>○ 24時間営業</strong>・無休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 野方店</strong></td>
+      <td>野方駅（徒歩2分）</td>
+      <td>虎ノ門発 <strong>385円</strong>（390円）<br /><br />新橋発 <strong>416円／419円</strong>（420円）</td>
+      <td>虎ノ門発 38分（別経路 51分）<br /><br />新橋発 40〜44分／42分</td>
+      <td><strong>○ 24時間営業</strong>（12月17日オープン）</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン京急蒲田店</strong></td>
+      <td>京急蒲田駅（55m）</td>
+      <td><strong>406円</strong>（410円）<br /><br />※品川乗換JRは427円（430円）</td>
+      <td>新橋発 20分・乗換なし（都営浅草線直通）</td>
+      <td><strong>○ 24時間営業</strong>・不定休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんらーめん成城学園前北口店</strong></td>
+      <td>成城学園前駅（83m）</td>
+      <td><strong>408円</strong>（410円）</td>
+      <td>新橋発 30分・乗換1回／虎ノ門発 31分</td>
+      <td><strong>○ 24時間営業</strong>・無休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン江古田練馬旭丘店</strong></td>
+      <td>江古田駅（81m）</td>
+      <td><strong>416円</strong>（420円）</td>
+      <td>新橋発 41分／虎ノ門発 50分・乗換2回</td>
+      <td><strong>○ 24時間営業</strong>・無休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 元住吉店</strong></td>
+      <td>元住吉駅（155m）</td>
+      <td><strong>428円</strong>（虎ノ門ヒルズ発きっぷ440円）</td>
+      <td>虎ノ門ヒルズ発 36分・乗換1回／新橋発 乗換1回</td>
+      <td><strong>○ 24時間営業</strong>（※ラーメンDBでは月曜定休）</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 菊名店</strong></td>
+      <td>菊名駅（87m）</td>
+      <td><strong>480円</strong>（490円）</td>
+      <td>新橋発 38分・乗換1回</td>
+      <td><strong>○ 24時間営業</strong></td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 青葉台店</strong></td>
+      <td>青葉台駅（横浜市青葉区青葉台1-14-1）</td>
+      <td>新橋発・虎ノ門発とも <strong>487円</strong>（490円）</td>
+      <td>虎ノ門発 42〜52分</td>
+      <td><strong>○ 8:00〜22:00</strong>・不定休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン白楽駅前店</strong></td>
+      <td>白楽駅（42m）</td>
+      <td>虎ノ門ヒルズ発 <strong>487円</strong>（500円）<br /><br />新橋発検索値 <strong>668円</strong>（670円）</td>
+      <td>虎ノ門ヒルズ発 42分・乗換2回<br /><br />新橋発 38分</td>
+      <td><strong>○ 24時間営業</strong></td>
+    </tr>
+    <tr>
+      <td><strong>中華そば専門 ニュー秋津</strong></td>
+      <td>JR新秋津駅（89m）</td>
+      <td><strong>571円</strong>（580円）<br /><br />※JRのみは803円（810円）</td>
+      <td>新橋発 乗換3回（銀座→池袋→ひばりヶ丘→秋津）</td>
+      <td><strong>○ 7:00〜23:00</strong>（L.O.22:45）・無休</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 大宮店</strong></td>
+      <td>大宮駅（320m／大宮区大門3-95）</td>
+      <td><strong>616円</strong>（620円）</td>
+      <td>新橋発 36分</td>
+      <td>営業時間・営業状況は未確認（オープン日未定）</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン 千葉中央店</strong></td>
+      <td>葭川公園駅（158m）／千葉中央駅（徒歩8分）</td>
+      <td>千葉中央：虎ノ門発 <strong>680円</strong>（690円）／新橋発 <strong>775円</strong>（780円）<br /><br />葭川公園：虎ノ門発 きっぷ <strong>850円</strong>／新橋発 <strong>1,002円</strong>（1,010円）</td>
+      <td>千葉中央：最安 1時間26分<br /><br />葭川公園：虎ノ門発 1時間14分・乗換3回／新橋発 1時間02分</td>
+      <td><strong>× 開店前情報あり</strong>（12月13日時点「近日オープン」／DB上はオープン日未定）</td>
+    </tr>
+    <tr>
+      <td><strong>なぎちゃんラーメン高座渋谷店</strong></td>
+      <td>高座渋谷駅（496m）</td>
+      <td><strong>890円</strong>（900円）</td>
+      <td>虎ノ門発（逆区間表示：高座渋谷→虎ノ門・乗換3回）</td>
+      <td><strong>○ 24時間営業</strong>・無休</td>
+    </tr>
+    <tr>
+      <td><strong>京都あきちゃんラーメン</strong></td>
+      <td>小野駅（京都市営地下鉄東西線・徒歩3分／京都市山科区小野西浦68-20）</td>
+      <td>新橋発 <strong>13,650円</strong><br /><br />虎ノ門発 <strong>13,828円</strong><br /><br />※山科経由は各 <strong>110円増</strong></td>
+      <td>新橋発 東京→京都→小野（新幹線自由席＋地下鉄）<br /><br />虎ノ門発は東京までIC運賃178円を加算</td>
+      <td><strong>× 本日19時閉店</strong>（日〜木 11:00〜19:00、金・土 11:00〜21:00・無休）</td>
+    </tr>
+    <tr>
+      <td><strong>八千代きりちゃんラーメン</strong></td>
+      <td>広島県安芸高田市八千代町向山316-26（上根PA「峠の茶屋」内）</td>
+      <td>新橋発 <strong>19,490円</strong><br /><br />虎ノ門発 <strong>19,668円</strong><br /><br />※指定席は各 <strong>1,180円増</strong></td>
+      <td>新橋発 東京→広島（新幹線自由席）＋上根峠までバス<br /><br />虎ノ門発は東京までIC運賃178円を加算</td>
+      <td><strong>× 閉店済み</strong>（平日 7:00〜14:00、土日祝 9:00〜16:00、月曜＋不定休）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="運賃営業情報の補足">運賃・営業情報の補足</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>対象</th>
+      <th>経路・運賃の詳細</th>
+      <th>注記</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>野方店</td>
+      <td>虎ノ門発 IC385円（きっぷ390円・38分）、別経路は420円・51分。新橋発 IC416円（40〜44分）または419円（42分）、きっぷはいずれも420円。</td>
+      <td>新橋発は検索経路・条件により2通り。</td>
+    </tr>
+    <tr>
+      <td>青葉台店</td>
+      <td>新橋発・虎ノ門発ともIC487円（きっぷ490円）。虎ノ門発は42〜52分。</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>千葉中央店</td>
+      <td>千葉中央駅：新橋発 IC775円（きっぷ780円・1時間26分）、速達系949円（960円・1時間04分）。虎ノ門発 IC680円（690円・1時間26分）、速達系1,041円（1,050円・1時間14分）。葭川公園駅：新橋発IC1,002円（きっぷ1,010円・1時間02分）。虎ノ門発は駅探の最安きっぷ850円（1時間14分・日本橋／西船橋／船橋／千葉経由）。</td>
+      <td>葭川公園駅の虎ノ門発はIC額未取得。逆区間検索ではIC1,180円（きっぷ1,190円・1時間09分）。虎ノ門ヒルズ発の千葉中央駅経由はIC780円（きっぷ800円）。</td>
+    </tr>
+    <tr>
+      <td>京都あきちゃんラーメン</td>
+      <td>東京〜京都の新幹線自由席13,320円。通常期指定席はのぞみ14,170円、ひかり・こだま13,850円。京都〜小野は地下鉄のみ330円（30〜38分）、山科経由440円（JR180円＋地下鉄260円）。</td>
+      <td>自由席＋地下鉄のみの合算は新橋発13,650円、虎ノ門発13,828円。のぞみ指定席なら新橋発14,500円、虎ノ門発14,678円。新幹線区間はIC運賃適用外。小野駅は滋賀県のJR小野駅とは別駅。</td>
+    </tr>
+    <tr>
+      <td>八千代きりちゃんラーメン</td>
+      <td>東京〜広島の新幹線自由席18,380円（乗車券11,880円＋特急券6,500円）、指定席19,560円、グリーン車26,820円。広島駅新幹線口〜上根峠はバス乗継1,110円（広島バスセンターまで240円＋上根峠まで870円）。</td>
+      <td>自由席＋バスの合算は新橋発19,490円、虎ノ門発19,668円。指定席利用は新橋発20,670円、虎ノ門発20,848円。バス運賃はNAVITIMEの乗継検索値。上根峠から店舗までの徒歩時間・接続・タクシー料金は未確認。</td>
+    </tr>
+    <tr>
+      <td>大宮店</td>
+      <td>営業時間・営業状況は確認できず。</td>
+      <td>ラーメンデータベースには2026年9月30日登録、オープン日未定・電話番号不明と掲載。営業時間の確定情報は見つからず、NAVITIMEの検索スニペットも近隣店との区別がつかないため採用せず。</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<p>てな感じなので神奈川方面の店舗に行ってみようかなと思う。</p>]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[行ったことないのは26店舗。]]></summary></entry><entry><title type="html">git オブジェクトサイズ上位 5 件を確認</title><link href="https://makietan.github.io/tech/2026/12/17/report.html" rel="alternate" type="text/html" title="git オブジェクトサイズ上位 5 件を確認" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/17/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/17/report.html"><![CDATA[<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git rev-list <span class="nt">--objects</span> <span class="nt">--all</span> | git cat-file <span class="nt">--batch-check</span><span class="o">=</span><span class="s1">'%(objecttype) %(objectname) %(objectsize) %(rest)'</span> | <span class="nb">grep </span>blob | <span class="nb">sort</span> <span class="nt">-k3</span> <span class="nt">-n</span> <span class="nt">-r</span> | <span class="nb">head</span> <span class="nt">-n</span> 5 
 </code></pre></div></div>
 
 <p>何がデカいのかを確認できる。</p>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | grep blob | sort -k3 -n -r | head -n 5]]></summary></entry><entry><title type="html">ポケポケのデッキ供養：ヨワシ</title><link href="https://makietan.github.io/game/pokemon/2026/12/16/report.html" rel="alternate" type="text/html" title="ポケポケのデッキ供養：ヨワシ" /><published>2026-12-16T00:00:00+09:00</published><updated>2026-12-16T00:00:00+09:00</updated><id>https://makietan.github.io/game/pokemon/2026/12/16/report</id><content type="html" xml:base="https://makietan.github.io/game/pokemon/2026/12/16/report.html"><![CDATA[<blockquote class="twitter-tweet tw-align-center"><p lang="ja" dir="ltr">供養 <a href="https://x.com/hashtag/%E3%83%9D%E3%82%B1%E3%83%9D%E3%82%B1?src=hash&amp;ref_src=twsrc%5Etfw">#ポケポケ</a> <a href="https://t.co/PplSx6L8EW">pic.twitter.com/PplSx6L8EW</a></p>&mdash; まきえたん☘️🥦 (@makietanX) <a href="https://x.com/makietanX/status/2039594473328660737?ref_src=twsrc%5Etfw">April 2, 2026</a></blockquote>
@@ -318,4 +566,4 @@ Your browser does not support the audio element.
 
 <p>伏線は残しまくって終わった感じ。</p>
 
-<p>まぁよくある異世界モノだな。</p>]]></content><author><name>makietan</name></author><category term="otaku" /><summary type="html"><![CDATA[abema.tv 世界最強の後衛 ～迷宮国の新人探索者～ (アニメ) | 無料動画・見逃し配信を見るなら | ABEMA 世界最強の後衛 ～迷宮国の新人探索者～等、今期アニメ(最新作)の見逃し配信から懐かしの名作まで充実したアニメのラインナップを好きな時に何度でも楽しめます。また、ABEMAでは多彩な作品を無料で24時間どこでも視聴できます。]]></summary></entry><entry><title type="html">DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店</title><link href="https://makietan.github.io/gourmet/2026/12/11/report.html" rel="alternate" type="text/html" title="DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/11/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/11/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">駅にあって利便性バリ高い #かっちゃんラーメン 拝島店</title><link href="https://makietan.github.io/gourmet/2026/12/10/report.html" rel="alternate" type="text/html" title="駅にあって利便性バリ高い #かっちゃんラーメン 拝島店" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/10/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/10/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">膝を負傷した… #なぎちゃんラーメン 高田馬場店</title><link href="https://makietan.github.io/gourmet/2026/12/09/report.html" rel="alternate" type="text/html" title="膝を負傷した… #なぎちゃんラーメン 高田馬場店" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/09/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/09/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">穴あきレンゲが提供される #桂花ラーメン 新橋虎ノ門店</title><link href="https://makietan.github.io/gourmet/2026/12/08/report.html" rel="alternate" type="text/html" title="穴あきレンゲが提供される #桂花ラーメン 新橋虎ノ門店" /><published>2026-12-08T00:00:00+09:00</published><updated>2026-12-08T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/08/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/08/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry></feed>
+<p>まぁよくある異世界モノだな。</p>]]></content><author><name>makietan</name></author><category term="otaku" /><summary type="html"><![CDATA[abema.tv 世界最強の後衛 ～迷宮国の新人探索者～ (アニメ) | 無料動画・見逃し配信を見るなら | ABEMA 世界最強の後衛 ～迷宮国の新人探索者～等、今期アニメ(最新作)の見逃し配信から懐かしの名作まで充実したアニメのラインナップを好きな時に何度でも楽しめます。また、ABEMAでは多彩な作品を無料で24時間どこでも視聴できます。]]></summary></entry><entry><title type="html">DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店</title><link href="https://makietan.github.io/gourmet/2026/12/11/report.html" rel="alternate" type="text/html" title="DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/11/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/11/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">駅にあって利便性バリ高い #かっちゃんラーメン 拝島店</title><link href="https://makietan.github.io/gourmet/2026/12/10/report.html" rel="alternate" type="text/html" title="駅にあって利便性バリ高い #かっちゃんラーメン 拝島店" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/10/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/10/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">膝を負傷した… #なぎちゃんラーメン 高田馬場店</title><link href="https://makietan.github.io/gourmet/2026/12/09/report.html" rel="alternate" type="text/html" title="膝を負傷した… #なぎちゃんラーメン 高田馬場店" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/09/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/09/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry></feed>
