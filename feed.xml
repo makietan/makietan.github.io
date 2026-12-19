@@ -1,4 +1,60 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-18T18:17:39+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">未訪問のちゃん系ラーメンのリスト</title><link href="https://makietan.github.io/gourmet/2026/12/18/report.html" rel="alternate" type="text/html" title="未訪問のちゃん系ラーメンのリスト" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/18/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/18/report.html"><![CDATA[<p>行ったことないのは26店舗。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-19T17:58:02+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">履歴の整理とディスク容量の回収</title><link href="https://makietan.github.io/tech/2026/12/19/report.html" rel="alternate" type="text/html" title="履歴の整理とディスク容量の回収" /><published>2026-12-19T00:00:00+09:00</published><updated>2026-12-19T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/19/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/19/report.html"><![CDATA[<p>「履歴を整理」には、<strong>コミットを整える</strong>ことと、<strong>古いデータを削除して容量を回収する</strong>ことの2種類があります。</p>
+
+<h2 id="コミットを整える">コミットを整える</h2>
+<p><code class="language-plaintext highlighter-rouge">origin/master</code> より後のローカルコミットを整理するなら、次です。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-c</span> gc.auto<span class="o">=</span>0 <span class="nt">-c</span> maintenance.auto<span class="o">=</span><span class="nb">false </span>rebase <span class="nt">-i</span> origin/master
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">-c gc.auto=0 -c maintenance.auto=false</code> は、rebase中に自動GCやメンテナンスが走らないようにするオプションです。</p>
+
+<p>開いた一覧で、各行の <code class="language-plaintext highlighter-rouge">pick</code> を変更します。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>指定</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">pick</code></td>
+      <td>そのまま残す</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">reword</code></td>
+      <td>メッセージを変更</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">squash</code></td>
+      <td>直前のコミットにまとめ、メッセージを編集</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">fixup</code></td>
+      <td>直前にまとめ、そのコミットのメッセージを破棄</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">drop</code></td>
+      <td>コミットとその変更を除外</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>これはコミットIDを書き換えます。既に共有した履歴には慎重に使い、今回は必要がなければ再度rebaseする必要はありません。</p>
+
+<h2 id="ディスク容量を回収">ディスク容量を回収</h2>
+<p>今回の動画は現在の履歴から除去済みですが、旧データは残っています。容量回収には次の段階が必要です。</p>
+
+<ol>
+  <li>別ブランチやタグが旧履歴を参照していないことを確認する。</li>
+  <li>reflogによる旧履歴の保持を期限切れにする。</li>
+  <li>不要になったオブジェクトを削除する。</li>
+</ol>
+
+<p><strong>これはrebaseとは別作業です。</strong> reflogを期限切れにすると復旧手段が減り、通常のGCは再圧縮で一時的な空き容量を必要とします。今回のディスク事情では、<code class="language-plaintext highlighter-rouge">git gc --aggressive</code> や一括削除を安易に実行すべきではありません。</p>
+
+<p>今回の目的が「残った動画データを消して容量を空ける」なら、必要なのは後者です。</p>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[「履歴を整理」には、コミットを整えることと、古いデータを削除して容量を回収することの2種類があります。]]></summary></entry><entry><title type="html">未訪問のちゃん系ラーメンのリスト</title><link href="https://makietan.github.io/gourmet/2026/12/18/report.html" rel="alternate" type="text/html" title="未訪問のちゃん系ラーメンのリスト" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/18/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/18/report.html"><![CDATA[<p>行ったことないのは26店舗。</p>
 
 <p>昨日の18時くらいに調べたので、営業時間外とかはそこが基準となっている。</p>
 
@@ -566,4 +622,4 @@ Your browser does not support the audio element.
 
 <p>伏線は残しまくって終わった感じ。</p>
 
-<p>まぁよくある異世界モノだな。</p>]]></content><author><name>makietan</name></author><category term="otaku" /><summary type="html"><![CDATA[abema.tv 世界最強の後衛 ～迷宮国の新人探索者～ (アニメ) | 無料動画・見逃し配信を見るなら | ABEMA 世界最強の後衛 ～迷宮国の新人探索者～等、今期アニメ(最新作)の見逃し配信から懐かしの名作まで充実したアニメのラインナップを好きな時に何度でも楽しめます。また、ABEMAでは多彩な作品を無料で24時間どこでも視聴できます。]]></summary></entry><entry><title type="html">DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店</title><link href="https://makietan.github.io/gourmet/2026/12/11/report.html" rel="alternate" type="text/html" title="DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/11/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/11/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">駅にあって利便性バリ高い #かっちゃんラーメン 拝島店</title><link href="https://makietan.github.io/gourmet/2026/12/10/report.html" rel="alternate" type="text/html" title="駅にあって利便性バリ高い #かっちゃんラーメン 拝島店" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/10/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/10/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">膝を負傷した… #なぎちゃんラーメン 高田馬場店</title><link href="https://makietan.github.io/gourmet/2026/12/09/report.html" rel="alternate" type="text/html" title="膝を負傷した… #なぎちゃんラーメン 高田馬場店" /><published>2026-12-09T00:00:00+09:00</published><updated>2026-12-09T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/09/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/09/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry></feed>
+<p>まぁよくある異世界モノだな。</p>]]></content><author><name>makietan</name></author><category term="otaku" /><summary type="html"><![CDATA[abema.tv 世界最強の後衛 ～迷宮国の新人探索者～ (アニメ) | 無料動画・見逃し配信を見るなら | ABEMA 世界最強の後衛 ～迷宮国の新人探索者～等、今期アニメ(最新作)の見逃し配信から懐かしの名作まで充実したアニメのラインナップを好きな時に何度でも楽しめます。また、ABEMAでは多彩な作品を無料で24時間どこでも視聴できます。]]></summary></entry><entry><title type="html">DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店</title><link href="https://makietan.github.io/gourmet/2026/12/11/report.html" rel="alternate" type="text/html" title="DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/11/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/11/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">駅にあって利便性バリ高い #かっちゃんラーメン 拝島店</title><link href="https://makietan.github.io/gourmet/2026/12/10/report.html" rel="alternate" type="text/html" title="駅にあって利便性バリ高い #かっちゃんラーメン 拝島店" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/10/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/10/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry></feed>
