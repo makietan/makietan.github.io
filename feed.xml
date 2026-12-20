@@ -1,4 +1,212 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-19T17:58:02+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">履歴の整理とディスク容量の回収</title><link href="https://makietan.github.io/tech/2026/12/19/report.html" rel="alternate" type="text/html" title="履歴の整理とディスク容量の回収" /><published>2026-12-19T00:00:00+09:00</published><updated>2026-12-19T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/19/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/19/report.html"><![CDATA[<p>「履歴を整理」には、<strong>コミットを整える</strong>ことと、<strong>古いデータを削除して容量を回収する</strong>ことの2種類があります。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-20T18:03:15+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">ジージェネエターナルの機動戦士ガンダムの開発SSR</title><link href="https://makietan.github.io/game/gundam/2026/12/20/report.html" rel="alternate" type="text/html" title="ジージェネエターナルの機動戦士ガンダムの開発SSR" /><published>2026-12-20T00:00:00+09:00</published><updated>2026-12-20T00:00:00+09:00</updated><id>https://makietan.github.io/game/gundam/2026/12/20/report</id><content type="html" xml:base="https://makietan.github.io/game/gundam/2026/12/20/report.html"><![CDATA[<h2 id="ガチャ">ガチャ</h2>
+<ul>
+  <li>シャア専用ゲルググ</li>
+  <li>ガンダム2号機前期型</li>
+  <li>ヘビーガンダム</li>
+  <li>高機動型ゲルググ（ジョニー・ライデン専用機）</li>
+  <li>ヅダ（1番機）</li>
+  <li>ビルドルブ</li>
+  <li>ジム・スナイパーⅡ</li>
+  <li>ザクⅡ改</li>
+  <li>プロトタイプケンプファー</li>
+  <li>ブルーディスティニー1号機【EXAM】</li>
+  <li>ペイルライダー（陸戦重装仕様）</li>
+  <li>イフリート・ナハト</li>
+  <li>ゲルググ（アナベル・ガトー専用機）</li>
+  <li>ガンダム試作1号機（チョバム・アーマー装備）</li>
+  <li>ガンダム試作0号機</li>
+  <li>ザクⅡ（シン・マツナガ専用）</li>
+  <li>グフ・ヴィジャンタ</li>
+  <li>…
+    <h2 id="強敵襲来">強敵襲来</h2>
+  </li>
+  <li>赤いガンダム</li>
+  <li>…
+    <h2 id="イベント">イベント</h2>
+    <h3 id="機動戦士ガンダム-cross-dimension-0079">機動戦士ガンダム CROSS DIMENSION 0079</h3>
+  </li>
+  <li>ガンダム・ピクシー&amp;イフリート
+    <h2 id="開発">開発</h2>
+  </li>
+  <li>G-3ガンダム
+    <ul>
+      <li>開発素材（機動戦士ガンダム） :13</li>
+      <li>G-3ガンダム研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 9</li>
+      <li>ユニット強化パーツSR: 7</li>
+    </ul>
+  </li>
+  <li>ギャン・エーオース
+    <ul>
+      <li>開発素材（機動戦士ガンダム） : 17</li>
+      <li>ギャン・エーオース研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 16</li>
+      <li>ユニット強化パーツSR: 17</li>
+    </ul>
+  </li>
+  <li>ビグ・ザム
+    <ul>
+      <li>開発素材（機動戦士ガンダム） : 17</li>
+      <li>ビグ・ザム研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 9</li>
+      <li>ユニット強化パーツSR: 17</li>
+    </ul>
+  </li>
+  <li>ジオング
+    <ul>
+      <li>開発素材（機動戦士ガンダム） : 27</li>
+      <li>ジオング研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 17</li>
+      <li>ユニット強化パーツSR: 18</li>
+      <li>ユニット強化パーツR: 2</li>
+    </ul>
+  </li>
+  <li>ガンダムEz8
+    <ul>
+      <li>開発素材（第08MS小隊） : 16</li>
+      <li>ガンダムEz8研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 28</li>
+      <li>ユニット強化パーツSR: 22</li>
+      <li>ユニット強化パーツR: 6</li>
+    </ul>
+  </li>
+  <li>アプサラスⅢ
+    <ul>
+      <li>開発素材（第08MS小隊） : 13</li>
+      <li>アプサラスⅢ研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 10</li>
+      <li>ユニット強化パーツSR: 9</li>
+    </ul>
+  </li>
+  <li>グフカスタム
+    <ul>
+      <li>開発素材（第08MS小隊） : 16</li>
+      <li>グフカスタム研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 18</li>
+      <li>ユニット強化パーツSR: 19</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>ケンプファー
+    <ul>
+      <li>開発素材（ポケットの中の戦争） : 18</li>
+      <li>ケンプファー研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 15</li>
+      <li>ユニット強化パーツSR: 16</li>
+    </ul>
+  </li>
+  <li>ガンダムNT-1（チョバム・アーマー装備型）
+    <ul>
+      <li>開発素材（ポケットの中の戦争） : 12</li>
+      <li>ガンダムNT-1（チョバム・アーマー装備型）研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 9</li>
+      <li>ユニット強化パーツSR: 6</li>
+    </ul>
+  </li>
+  <li>ブルーディスティニー2号機【EXAM】
+    <ul>
+      <li>開発素材（THE BLUE DESTINY） : 17</li>
+      <li>ブルーディスティニー2号機【EXAM】研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 17</li>
+      <li>ユニット強化パーツSR: 22</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>ブルーディスティニー3号機【EXAM】
+    <ul>
+      <li>開発素材（THE BLUE DESTINY） : 17</li>
+      <li>ブルーディスティニー3号機【EXAM】研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 17</li>
+      <li>ユニット強化パーツSR: 22</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>サイコ・ザク
+    <ul>
+      <li>開発素材（機動戦士ガンダム サンダーボルト DECEMBER SKY） : 10</li>
+      <li>サイコ・ザク研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 26</li>
+      <li>ユニット強化パーツSR: 23</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>フルアーマー・ガンダム（サンダーボルト版）
+    <ul>
+      <li>開発素材（機動戦士ガンダム サンダーボルト DECEMBER SKY） : 10</li>
+      <li>フルアーマー・ガンダム（サンダーボルト版）研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 26</li>
+      <li>ユニット強化パーツSR: 23</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>ガンダム試作1号機フルバーニアン
+    <ul>
+      <li>開発素材（0083） : 13</li>
+      <li>ガンダム試作1号機フルバーニアン研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 17</li>
+      <li>ユニット強化パーツSR: 18</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>ガンダム試作3号機
+    <ul>
+      <li>開発素材（0083） : 32</li>
+      <li>ガンダム試作3号機研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 33</li>
+      <li>ユニット強化パーツSR: 18</li>
+    </ul>
+  </li>
+  <li>ガンダム試作4号機
+    <ul>
+      <li>開発素材（0083） : 15</li>
+      <li>ガンダム試作4号機研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 9</li>
+      <li>ユニット強化パーツSR: 7</li>
+    </ul>
+  </li>
+  <li>ノイエ・ジール
+    <ul>
+      <li>開発素材（0083） : 27</li>
+      <li>ノイエ・ジール研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 32</li>
+      <li>ユニット強化パーツSR: 20</li>
+      <li>ユニット強化パーツR: 3</li>
+    </ul>
+  </li>
+  <li>ヴァル・ヴァロ
+    <ul>
+      <li>開発素材（0083） : 13</li>
+      <li>ヴァル・ヴァロ研究技術書: 3</li>
+      <li>ユニット強化パーツSSR: 17</li>
+      <li>ユニット強化パーツSR: 18</li>
+      <li>ユニット強化パーツR: 3
+        <h3 id="コスパ">コスパ</h3>
+        <p>必要素材数の合計が少ない順に並べた。研究技術書と強化パーツも含めているが、作品ごとに開発素材の種類が違うので、あくまで素材数ベース。</p>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<ol>
+  <li>ガンダムNT-1（チョバム・アーマー装備型）（30個）</li>
+  <li>G-3ガンダム（32個）</li>
+  <li>ガンダム試作4号機（34個）</li>
+  <li>アプサラスⅢ（35個）</li>
+  <li>ビグ・ザム（46個）</li>
+  <li>ケンプファー（52個）</li>
+  <li>ギャン・エーオース（53個）</li>
+  <li>ガンダム試作1号機フルバーニアン（54個）</li>
+  <li>ヴァル・ヴァロ（54個）</li>
+  <li>グフカスタム（59個）</li>
+  <li>ブルーディスティニー2号機【EXAM】（62個）</li>
+  <li>ブルーディスティニー3号機【EXAM】（62個）</li>
+  <li>サイコ・ザク（65個）</li>
+  <li>フルアーマー・ガンダム（サンダーボルト版）（65個）</li>
+  <li>ジオング（67個）</li>
+  <li>ガンダムEz8（75個）</li>
+  <li>ノイエ・ジール（85個）</li>
+  <li>ガンダム試作3号機（86個）</li>
+</ol>]]></content><author><name>makietan</name></author><category term="game" /><category term="gundam" /><summary type="html"><![CDATA[ガチャ シャア専用ゲルググ ガンダム2号機前期型 ヘビーガンダム 高機動型ゲルググ（ジョニー・ライデン専用機） ヅダ（1番機） ビルドルブ ジム・スナイパーⅡ ザクⅡ改 プロトタイプケンプファー ブルーディスティニー1号機【EXAM】 ペイルライダー（陸戦重装仕様） イフリート・ナハト ゲルググ（アナベル・ガトー専用機） ガンダム試作1号機（チョバム・アーマー装備） ガンダム試作0号機 ザクⅡ（シン・マツナガ専用） グフ・ヴィジャンタ … 強敵襲来 赤いガンダム … イベント 機動戦士ガンダム CROSS DIMENSION 0079 ガンダム・ピクシー&amp;イフリート 開発 G-3ガンダム 開発素材（機動戦士ガンダム） :13 G-3ガンダム研究技術書: 3 ユニット強化パーツSSR: 9 ユニット強化パーツSR: 7 ギャン・エーオース 開発素材（機動戦士ガンダム） : 17 ギャン・エーオース研究技術書: 3 ユニット強化パーツSSR: 16 ユニット強化パーツSR: 17 ビグ・ザム 開発素材（機動戦士ガンダム） : 17 ビグ・ザム研究技術書: 3 ユニット強化パーツSSR: 9 ユニット強化パーツSR: 17 ジオング 開発素材（機動戦士ガンダム） : 27 ジオング研究技術書: 3 ユニット強化パーツSSR: 17 ユニット強化パーツSR: 18 ユニット強化パーツR: 2 ガンダムEz8 開発素材（第08MS小隊） : 16 ガンダムEz8研究技術書: 3 ユニット強化パーツSSR: 28 ユニット強化パーツSR: 22 ユニット強化パーツR: 6 アプサラスⅢ 開発素材（第08MS小隊） : 13 アプサラスⅢ研究技術書: 3 ユニット強化パーツSSR: 10 ユニット強化パーツSR: 9 グフカスタム 開発素材（第08MS小隊） : 16 グフカスタム研究技術書: 3 ユニット強化パーツSSR: 18 ユニット強化パーツSR: 19 ユニット強化パーツR: 3 ケンプファー 開発素材（ポケットの中の戦争） : 18 ケンプファー研究技術書: 3 ユニット強化パーツSSR: 15 ユニット強化パーツSR: 16 ガンダムNT-1（チョバム・アーマー装備型） 開発素材（ポケットの中の戦争） : 12 ガンダムNT-1（チョバム・アーマー装備型）研究技術書: 3 ユニット強化パーツSSR: 9 ユニット強化パーツSR: 6 ブルーディスティニー2号機【EXAM】 開発素材（THE BLUE DESTINY） : 17 ブルーディスティニー2号機【EXAM】研究技術書: 3 ユニット強化パーツSSR: 17 ユニット強化パーツSR: 22 ユニット強化パーツR: 3 ブルーディスティニー3号機【EXAM】 開発素材（THE BLUE DESTINY） : 17 ブルーディスティニー3号機【EXAM】研究技術書: 3 ユニット強化パーツSSR: 17 ユニット強化パーツSR: 22 ユニット強化パーツR: 3 サイコ・ザク 開発素材（機動戦士ガンダム サンダーボルト DECEMBER SKY） : 10 サイコ・ザク研究技術書: 3 ユニット強化パーツSSR: 26 ユニット強化パーツSR: 23 ユニット強化パーツR: 3 フルアーマー・ガンダム（サンダーボルト版） 開発素材（機動戦士ガンダム サンダーボルト DECEMBER SKY） : 10 フルアーマー・ガンダム（サンダーボルト版）研究技術書: 3 ユニット強化パーツSSR: 26 ユニット強化パーツSR: 23 ユニット強化パーツR: 3 ガンダム試作1号機フルバーニアン 開発素材（0083） : 13 ガンダム試作1号機フルバーニアン研究技術書: 3 ユニット強化パーツSSR: 17 ユニット強化パーツSR: 18 ユニット強化パーツR: 3 ガンダム試作3号機 開発素材（0083） : 32 ガンダム試作3号機研究技術書: 3 ユニット強化パーツSSR: 33 ユニット強化パーツSR: 18 ガンダム試作4号機 開発素材（0083） : 15 ガンダム試作4号機研究技術書: 3 ユニット強化パーツSSR: 9 ユニット強化パーツSR: 7 ノイエ・ジール 開発素材（0083） : 27 ノイエ・ジール研究技術書: 3 ユニット強化パーツSSR: 32 ユニット強化パーツSR: 20 ユニット強化パーツR: 3 ヴァル・ヴァロ 開発素材（0083） : 13 ヴァル・ヴァロ研究技術書: 3 ユニット強化パーツSSR: 17 ユニット強化パーツSR: 18 ユニット強化パーツR: 3 コスパ 必要素材数の合計が少ない順に並べた。研究技術書と強化パーツも含めているが、作品ごとに開発素材の種類が違うので、あくまで素材数ベース。]]></summary></entry><entry><title type="html">履歴の整理とディスク容量の回収</title><link href="https://makietan.github.io/tech/2026/12/19/report.html" rel="alternate" type="text/html" title="履歴の整理とディスク容量の回収" /><published>2026-12-19T00:00:00+09:00</published><updated>2026-12-19T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/19/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/19/report.html"><![CDATA[<p>「履歴を整理」には、<strong>コミットを整える</strong>ことと、<strong>古いデータを削除して容量を回収する</strong>ことの2種類があります。</p>
 
 <h2 id="コミットを整える">コミットを整える</h2>
 <p><code class="language-plaintext highlighter-rouge">origin/master</code> より後のローカルコミットを整理するなら、次です。</p>
@@ -622,4 +830,4 @@ Your browser does not support the audio element.
 
 <p>伏線は残しまくって終わった感じ。</p>
 
-<p>まぁよくある異世界モノだな。</p>]]></content><author><name>makietan</name></author><category term="otaku" /><summary type="html"><![CDATA[abema.tv 世界最強の後衛 ～迷宮国の新人探索者～ (アニメ) | 無料動画・見逃し配信を見るなら | ABEMA 世界最強の後衛 ～迷宮国の新人探索者～等、今期アニメ(最新作)の見逃し配信から懐かしの名作まで充実したアニメのラインナップを好きな時に何度でも楽しめます。また、ABEMAでは多彩な作品を無料で24時間どこでも視聴できます。]]></summary></entry><entry><title type="html">DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店</title><link href="https://makietan.github.io/gourmet/2026/12/11/report.html" rel="alternate" type="text/html" title="DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/11/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/11/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry><entry><title type="html">駅にあって利便性バリ高い #かっちゃんラーメン 拝島店</title><link href="https://makietan.github.io/gourmet/2026/12/10/report.html" rel="alternate" type="text/html" title="駅にあって利便性バリ高い #かっちゃんラーメン 拝島店" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/10/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/10/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry></feed>
+<p>まぁよくある異世界モノだな。</p>]]></content><author><name>makietan</name></author><category term="otaku" /><summary type="html"><![CDATA[abema.tv 世界最強の後衛 ～迷宮国の新人探索者～ (アニメ) | 無料動画・見逃し配信を見るなら | ABEMA 世界最強の後衛 ～迷宮国の新人探索者～等、今期アニメ(最新作)の見逃し配信から懐かしの名作まで充実したアニメのラインナップを好きな時に何度でも楽しめます。また、ABEMAでは多彩な作品を無料で24時間どこでも視聴できます。]]></summary></entry><entry><title type="html">DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店</title><link href="https://makietan.github.io/gourmet/2026/12/11/report.html" rel="alternate" type="text/html" title="DAISO の近くにあって便利 #なぎちゃんラーメン 武蔵小山店" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://makietan.github.io/gourmet/2026/12/11/report</id><content type="html" xml:base="https://makietan.github.io/gourmet/2026/12/11/report.html"><![CDATA[]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[ご飯感想ブログ「すずろ庵」へ遷移します]]></summary></entry></feed>
