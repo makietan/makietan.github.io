@@ -1,4 +1,79 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-23T18:39:37+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">音量正規化のクイックアクションを実装した</title><link href="https://makietan.github.io/tech/2026/12/23/report.html" rel="alternate" type="text/html" title="音量正規化のクイックアクションを実装した" /><published>2026-12-23T00:00:00+09:00</published><updated>2026-12-23T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/23/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/23/report.html"><![CDATA[<p>クイックアクションで音量正規化を行うスクリプトの例です。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-24T18:56:31+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">ジージェネエターナルの機動戦士Zガンダム A New Translationの開発SSR</title><link href="https://makietan.github.io/game/gundam/2026/12/24/report.html" rel="alternate" type="text/html" title="ジージェネエターナルの機動戦士Zガンダム A New Translationの開発SSR" /><published>2026-12-24T00:00:00+09:00</published><updated>2026-12-24T00:00:00+09:00</updated><id>https://makietan.github.io/game/gundam/2026/12/24/report</id><content type="html" xml:base="https://makietan.github.io/game/gundam/2026/12/24/report.html"><![CDATA[<h2 id="ガチャ">ガチャ</h2>
+<ul>
+  <li>Zガンダム3号機B型</li>
+  <li>零式</li>
+  <li>ガンダムMk-III</li>
+  <li>ギャプランTR-5[フライルー]1号機</li>
+  <li>ガンダムMk-II試作0号機</li>
+  <li>ガンダムTR-1[ヘイズル・ラー]</li>
+  <li>ノイエ・ジールII</li>
+  <li>Zガンダム3号機</li>
+  <li>…
+    <h2 id="強敵襲来">強敵襲来</h2>
+  </li>
+  <li>サイコロガンダム</li>
+  <li>フルアーマー百式改</li>
+  <li>タイタニア</li>
+  <li>フルアーマーガンダムMk-III</li>
+  <li>ガンダムMk-IV</li>
+  <li>ネティクス</li>
+  <li>…
+    <h2 id="イベント">イベント</h2>
+  </li>
+  <li>百式
+    <h3 id="challenge-黒いガンダム">CHALLENGE 黒いガンダム</h3>
+  </li>
+  <li>サイコ・ガンダム
+    <h2 id="開発">開発</h2>
+  </li>
+  <li>百式
+    <ul>
+      <li>百式研究技術書 : 3</li>
+      <li>開発素材（百式） : 10</li>
+      <li>ユニット強化データSSR : 27</li>
+    </ul>
+  </li>
+  <li>サイコ・ガンダム
+    <ul>
+      <li>サイコ・ガンダム研究技術書 : 3</li>
+      <li>開発素材（サイコ・ガンダム） : 10</li>
+      <li>ユニット強化データSSR : 27</li>
+    </ul>
+  </li>
+  <li>Zガンダム
+    <ul>
+      <li>Zガンダム研究技術書 : 3</li>
+      <li>開発素材（Z） : 16</li>
+      <li>ユニット強化データSSR : 27</li>
+    </ul>
+  </li>
+  <li>ジ・O
+    <ul>
+      <li>ジ・O研究技術書 : 3</li>
+      <li>開発素材（ジ・O） : 16</li>
+      <li>ユニット強化データSSR : 26</li>
+      <li>ユニット強化データSR : 5</li>
+    </ul>
+  </li>
+  <li>キュベレイ
+    <ul>
+      <li>キュベレイ研究技術書 : 3</li>
+      <li>開発素材（キュベレイ） : 16</li>
+      <li>ユニット強化データSSR : 27
+        <h3 id="コスパ">コスパ</h3>
+        <p>必要素材数の合計が少ない順に並べた。研究技術書と強化パーツも含めているが、作品ごとに開発素材の種類が違うので、あくまで素材数ベース。</p>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<ol>
+  <li>百式 (10 + 3 + 27 = 40個)</li>
+  <li>サイコ・ガンダム (10 + 3 + 27 = 40個)</li>
+  <li>Zガンダム (16 + 3 + 27 = 46個)</li>
+  <li>キュベレイ (16 + 3 + 27 = 46個)</li>
+  <li>ジ・O (16 + 3 + 26 + 5 = 50個)</li>
+</ol>]]></content><author><name>makietan</name></author><category term="game" /><category term="gundam" /><summary type="html"><![CDATA[ガチャ Zガンダム3号機B型 零式 ガンダムMk-III ギャプランTR-5[フライルー]1号機 ガンダムMk-II試作0号機 ガンダムTR-1[ヘイズル・ラー] ノイエ・ジールII Zガンダム3号機 … 強敵襲来 サイコロガンダム フルアーマー百式改 タイタニア フルアーマーガンダムMk-III ガンダムMk-IV ネティクス … イベント 百式 CHALLENGE 黒いガンダム サイコ・ガンダム 開発 百式 百式研究技術書 : 3 開発素材（百式） : 10 ユニット強化データSSR : 27 サイコ・ガンダム サイコ・ガンダム研究技術書 : 3 開発素材（サイコ・ガンダム） : 10 ユニット強化データSSR : 27 Zガンダム Zガンダム研究技術書 : 3 開発素材（Z） : 16 ユニット強化データSSR : 27 ジ・O ジ・O研究技術書 : 3 開発素材（ジ・O） : 16 ユニット強化データSSR : 26 ユニット強化データSR : 5 キュベレイ キュベレイ研究技術書 : 3 開発素材（キュベレイ） : 16 ユニット強化データSSR : 27 コスパ 必要素材数の合計が少ない順に並べた。研究技術書と強化パーツも含めているが、作品ごとに開発素材の種類が違うので、あくまで素材数ベース。]]></summary></entry><entry><title type="html">音量正規化のクイックアクションを実装した</title><link href="https://makietan.github.io/tech/2026/12/23/report.html" rel="alternate" type="text/html" title="音量正規化のクイックアクションを実装した" /><published>2026-12-23T00:00:00+09:00</published><updated>2026-12-23T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/23/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/23/report.html"><![CDATA[<p>クイックアクションで音量正規化を行うスクリプトの例です。</p>
 
 <p><code class="language-plaintext highlighter-rouge">シェルスクリプトを実行</code> をワークフローに追加して、以下のスクリプトを設定します。</p>
 
@@ -1226,7 +1301,4 @@ Your browser does not support the audio element.
 
 <p>うーん、いまいちな曲ばかりだなぁ</p>
 
-<p>まず、餃子の王将が言えてないのが致命的だわ</p>]]></content><author><name>makietan</name></author><category term="music" /><summary type="html"><![CDATA[聖夜のパリパリ餃子]]></summary></entry><entry><title type="html">ポケポケのデッキ供養：メガカメックスex with ブルンゲル</title><link href="https://makietan.github.io/game/pokemon/2026/12/14/report.html" rel="alternate" type="text/html" title="ポケポケのデッキ供養：メガカメックスex with ブルンゲル" /><published>2026-12-14T00:00:00+09:00</published><updated>2026-12-14T00:00:00+09:00</updated><id>https://makietan.github.io/game/pokemon/2026/12/14/report</id><content type="html" xml:base="https://makietan.github.io/game/pokemon/2026/12/14/report.html"><![CDATA[<blockquote class="twitter-tweet tw-align-center"><p lang="ja" dir="ltr">供養 <a href="https://x.com/hashtag/%E3%83%9D%E3%82%B1%E3%83%9D%E3%82%B1?src=hash&amp;ref_src=twsrc%5Etfw">#ポケポケ</a> <a href="https://t.co/rOHNTQ4ncM">pic.twitter.com/rOHNTQ4ncM</a></p>&mdash; まきえたん☘️🥦 (@makietanX) <a href="https://x.com/makietanX/status/2026246727221858405?ref_src=twsrc%5Etfw">February 24, 2026</a></blockquote>
-<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script>
-
-<p>だいぶ前だけどメモとして。</p>]]></content><author><name>makietan</name></author><category term="game" /><category term="pokemon" /><summary type="html"><![CDATA[供養 #ポケポケ pic.twitter.com/rOHNTQ4ncM&mdash; まきえたん☘️🥦 (@makietanX) February 24, 2026]]></summary></entry></feed>
+<p>まず、餃子の王将が言えてないのが致命的だわ</p>]]></content><author><name>makietan</name></author><category term="music" /><summary type="html"><![CDATA[聖夜のパリパリ餃子]]></summary></entry></feed>
