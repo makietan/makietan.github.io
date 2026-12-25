@@ -1,4 +1,107 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-25T18:58:30+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">残った動画データの容量回収</title><link href="https://makietan.github.io/tech/2026/12/25/report.html" rel="alternate" type="text/html" title="残った動画データの容量回収" /><published>2026-12-25T00:00:00+09:00</published><updated>2026-12-25T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/25/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/25/report.html"><![CDATA[<p><strong>残った動画データの容量を回収したいなら、他のGit処理を止めてから、次を順番に実行してください。</strong></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-26T05:06:40+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">誤ってコミットした大容量ファイルを展開せずにGit履歴から除去する</title><link href="https://makietan.github.io/tech/2026/12/26/report.html" rel="alternate" type="text/html" title="誤ってコミットした大容量ファイルを展開せずにGit履歴から除去する" /><published>2026-12-26T00:00:00+09:00</published><updated>2026-12-26T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/26/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/26/report.html"><![CDATA[<p>動画ファイルとダウンロード途中の関連ファイルを、誤ってGitにコミットしてしまいました。</p>
+
+<p>作業ディレクトリから削除するだけでは、過去のコミットにデータが残ります。一方、履歴を操作する途中で動画が復元されると、ディスクの空き容量を圧迫します。</p>
+
+<p>そこで今回は、<strong>大容量ファイルの内容を読み書きせず、Gitのツリーとコミット情報だけを書き換える方法</strong>で、ローカル履歴から除去しました。</p>
+
+<h2 id="1-操作対象を絞る">1. 操作対象を絞る</h2>
+
+<p>最初に、現在のブランチと作業状態を確認しました。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git symbolic-ref <span class="nt">--short</span> HEAD
+git status <span class="nt">--porcelain</span><span class="o">=</span>v1 <span class="nt">-uno</span>
+</code></pre></div></div>
+
+<p>ステージ済み・未ステージの変更がある場合は、それらを巻き込まないことが重要です。実際の書き換えは、作業ツリーを整理してクリーンにした状態で行いました。</p>
+
+<p>次に、ファイル名に含まれる識別子を使い、追加されたコミットを絞り込みました。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git log <span class="se">\</span>
+  <span class="nt">--since</span><span class="o">=</span><span class="s1">'&lt;取り込んだ日付&gt;'</span> <span class="se">\</span>
+  <span class="nt">--no-renames</span> <span class="se">\</span>
+  <span class="nt">--diff-filter</span><span class="o">=</span>A <span class="se">\</span>
+  <span class="nt">--format</span><span class="o">=</span><span class="s1">'%H %P %s'</span> <span class="se">\</span>
+  HEAD <span class="nt">--</span> <span class="s1">':(glob)*&lt;動画の識別子&gt;*'</span>
+</code></pre></div></div>
+
+<p>これはコミット情報を調べる操作で、動画の内容を出力するものではありません。</p>
+
+<h2 id="2-書き換える範囲を決める">2. 書き換える範囲を決める</h2>
+
+<p>対象は、最初に動画を追加したコミットから現在のHEADまでとしました。</p>
+
+<p>今回の履歴は、この区間にマージコミットがない直線的な構造でした。書き換え前に、各コミットの親が直前のコミットと一致することを確認しました。</p>
+
+<p>除去対象には、完成した動画だけでなく、分割ダウンロードされた動画とダウンロード管理ファイルも含めました。</p>
+
+<h2 id="3-ファイルを復元せずに履歴を書き換える">3. ファイルを復元せずに履歴を書き換える</h2>
+
+<p>通常のファイル操作ではなく、次のGitコマンドを組み合わせたスクリプトを使用しました。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>コマンド</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">git cat-file commit</code></td>
+      <td>元のコミット情報を取得</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">git ls-tree -z</code></td>
+      <td>ツリーのエントリを取得</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">git mktree -z</code></td>
+      <td>対象ファイルを除いたツリーを作成</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">git hash-object -t commit -w --stdin</code></td>
+      <td>新しいコミットを保存</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">git update-ref</code></td>
+      <td>ブランチの参照先を更新</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>各コミットについて、対象ファイルのエントリだけを除去し、新しいツリーを作成しました。続いて、コミットのツリーIDと親コミットIDを差し替え、後続コミットへ順番につなぎ直しました。</p>
+
+<p><strong>対象以外のファイルは、既存のオブジェクトをそのまま再利用します。</strong> 動画の展開や再圧縮は行っていません。</p>
+
+<p>今回の対象ファイルはすべてリポジトリ直下にあったため、ルートのツリーだけを更新できました。サブディレクトリ内のファイルを除去する場合は、その階層のツリーも更新します。</p>
+
+<h2 id="4-ブランチとインデックスを更新する">4. ブランチとインデックスを更新する</h2>
+
+<p>新しい履歴を作成した後、元のHEADが変わっていないことを条件に、ブランチの参照先を更新しました。</p>
+
+<p>インデックスも新しいHEADに合わせましたが、作業ファイルを書き換える操作は行いませんでした。</p>
+
+<h2 id="5-動画以外が変わっていないことを検証する">5. 動画以外が変わっていないことを検証する</h2>
+
+<p>書き換え前後のコミットを対応付け、次の点を検証しました。</p>
+
+<ul>
+  <li>対象ファイルのエントリが、書き換え区間のすべてのコミットから消えている。</li>
+  <li>対象以外のツリーエントリが一致している。</li>
+  <li>コミット数・作者情報・日時・メッセージが保持されている。</li>
+  <li>リモート追跡ブランチが変更されていない。</li>
+  <li>作業ツリーがクリーンである。</li>
+</ul>
+
+<p>これで、大容量ファイルを現在のブランチの履歴から除去できました。</p>
+
+<h2 id="履歴からの除去と容量回収は別">履歴からの除去と容量回収は別</h2>
+
+<p>ここまでの操作では、古いコミットや動画オブジェクトを物理的に削除していません。reflogや別の参照から旧履歴にアクセスできる場合もあります。</p>
+
+<p>つまり、<strong>履歴から消えたことと、ディスク容量が戻ることは別です。</strong></p>
+
+<p>今回の除去作業では、GCや再圧縮は実施していません。容量回収は、旧履歴の復旧が不要であることと、一時的な空き容量を確認したうえで、別の作業として扱いました。</p>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[動画ファイルとダウンロード途中の関連ファイルを、誤ってGitにコミットしてしまいました。]]></summary></entry><entry><title type="html">残った動画データの容量回収</title><link href="https://makietan.github.io/tech/2026/12/25/report.html" rel="alternate" type="text/html" title="残った動画データの容量回収" /><published>2026-12-25T00:00:00+09:00</published><updated>2026-12-25T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/25/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/25/report.html"><![CDATA[<p><strong>残った動画データの容量を回収したいなら、他のGit処理を止めてから、次を順番に実行してください。</strong></p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git reflog expire <span class="nt">--expire-unreachable</span><span class="o">=</span>now <span class="nt">--all</span>
 git prune <span class="nt">--expire</span><span class="o">=</span>now
@@ -1046,7 +1149,4 @@ git gc <span class="nt">--prune</span><span class="o">=</span>now
 <p>てな感じなので神奈川方面の店舗に行ってみようかなと思う。</p>]]></content><author><name>makietan</name></author><category term="gourmet" /><summary type="html"><![CDATA[行ったことないのは26店舗。]]></summary></entry><entry><title type="html">git オブジェクトサイズ上位 5 件を確認</title><link href="https://makietan.github.io/tech/2026/12/17/report.html" rel="alternate" type="text/html" title="git オブジェクトサイズ上位 5 件を確認" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/17/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/17/report.html"><![CDATA[<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git rev-list <span class="nt">--objects</span> <span class="nt">--all</span> | git cat-file <span class="nt">--batch-check</span><span class="o">=</span><span class="s1">'%(objecttype) %(objectname) %(objectsize) %(rest)'</span> | <span class="nb">grep </span>blob | <span class="nb">sort</span> <span class="nt">-k3</span> <span class="nt">-n</span> <span class="nt">-r</span> | <span class="nb">head</span> <span class="nt">-n</span> 5 
 </code></pre></div></div>
 
-<p>何がデカいのかを確認できる。</p>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | grep blob | sort -k3 -n -r | head -n 5]]></summary></entry><entry><title type="html">ポケポケのデッキ供養：ヨワシ</title><link href="https://makietan.github.io/game/pokemon/2026/12/16/report.html" rel="alternate" type="text/html" title="ポケポケのデッキ供養：ヨワシ" /><published>2026-12-16T00:00:00+09:00</published><updated>2026-12-16T00:00:00+09:00</updated><id>https://makietan.github.io/game/pokemon/2026/12/16/report</id><content type="html" xml:base="https://makietan.github.io/game/pokemon/2026/12/16/report.html"><![CDATA[<blockquote class="twitter-tweet tw-align-center"><p lang="ja" dir="ltr">供養 <a href="https://x.com/hashtag/%E3%83%9D%E3%82%B1%E3%83%9D%E3%82%B1?src=hash&amp;ref_src=twsrc%5Etfw">#ポケポケ</a> <a href="https://t.co/PplSx6L8EW">pic.twitter.com/PplSx6L8EW</a></p>&mdash; まきえたん☘️🥦 (@makietanX) <a href="https://x.com/makietanX/status/2039594473328660737?ref_src=twsrc%5Etfw">April 2, 2026</a></blockquote>
-<script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script>
-
-<p>だいぶ前だけどメモとして。</p>]]></content><author><name>makietan</name></author><category term="game" /><category term="pokemon" /><summary type="html"><![CDATA[供養 #ポケポケ pic.twitter.com/PplSx6L8EW&mdash; まきえたん☘️🥦 (@makietanX) April 2, 2026]]></summary></entry></feed>
+<p>何がデカいのかを確認できる。</p>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | grep blob | sort -k3 -n -r | head -n 5]]></summary></entry></feed>
