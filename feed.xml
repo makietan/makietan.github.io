@@ -1,4 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-24T18:56:31+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">ジージェネエターナルの機動戦士Zガンダム A New Translationの開発SSR</title><link href="https://makietan.github.io/game/gundam/2026/12/24/report.html" rel="alternate" type="text/html" title="ジージェネエターナルの機動戦士Zガンダム A New Translationの開発SSR" /><published>2026-12-24T00:00:00+09:00</published><updated>2026-12-24T00:00:00+09:00</updated><id>https://makietan.github.io/game/gundam/2026/12/24/report</id><content type="html" xml:base="https://makietan.github.io/game/gundam/2026/12/24/report.html"><![CDATA[<h2 id="ガチャ">ガチャ</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://makietan.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://makietan.github.io/" rel="alternate" type="text/html" hreflang="ja" /><updated>2026-12-25T18:58:30+09:00</updated><id>https://makietan.github.io/feed.xml</id><title type="html">肉とお米とブロッコリー</title><subtitle>日報を中心に、技術メモやイベント参加記録をまとめるブログです。</subtitle><author><name>makietan</name></author><entry><title type="html">残った動画データの容量回収</title><link href="https://makietan.github.io/tech/2026/12/25/report.html" rel="alternate" type="text/html" title="残った動画データの容量回収" /><published>2026-12-25T00:00:00+09:00</published><updated>2026-12-25T00:00:00+09:00</updated><id>https://makietan.github.io/tech/2026/12/25/report</id><content type="html" xml:base="https://makietan.github.io/tech/2026/12/25/report.html"><![CDATA[<p><strong>残った動画データの容量を回収したいなら、他のGit処理を止めてから、次を順番に実行してください。</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git reflog expire <span class="nt">--expire-unreachable</span><span class="o">=</span>now <span class="nt">--all</span>
+git prune <span class="nt">--expire</span><span class="o">=</span>now
+git gc <span class="nt">--prune</span><span class="o">=</span>now
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">git prune</code> は、再圧縮せず、参照されなくなった未パックのオブジェクトを削除します。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">--expire=now</code> は、通常なら猶予期間中は残る到達不能な未パックオブジェクトもすぐ削除対象にします。ブランチやタグ、残っているreflogから参照されるオブジェクトは削除されません。</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">git gc</code> は、参照されなくなったオブジェクトをまとめて削除し、ディスク容量を回収します。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">--prune=now</code> は、<code class="language-plaintext highlighter-rouge">git gc</code> による不要オブジェクト削除の猶予期間をなくし、到達不能な未パックオブジェクトをすぐ削除します。通常の <code class="language-plaintext highlighter-rouge">git gc</code> では一定期間残しておくため、別のGit処理と同時に実行すると必要なオブジェクトまで削除するおそれがあります。</li>
+    </ul>
+  </li>
+</ul>
+
+<p>注意点は2つです。</p>
+<ul>
+  <li>動画だけでなく、他の到達不能な旧履歴も削除対象になり、復旧できなくなります。</li>
+  <li>動画がパック内にある場合や、別ブランチ・タグから参照されている場合、その容量は回収されません。</li>
+</ul>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[残った動画データの容量を回収したいなら、他のGit処理を止めてから、次を順番に実行してください。]]></summary></entry><entry><title type="html">ジージェネエターナルの機動戦士Zガンダム A New Translationの開発SSR</title><link href="https://makietan.github.io/game/gundam/2026/12/24/report.html" rel="alternate" type="text/html" title="ジージェネエターナルの機動戦士Zガンダム A New Translationの開発SSR" /><published>2026-12-24T00:00:00+09:00</published><updated>2026-12-24T00:00:00+09:00</updated><id>https://makietan.github.io/game/gundam/2026/12/24/report</id><content type="html" xml:base="https://makietan.github.io/game/gundam/2026/12/24/report.html"><![CDATA[<h2 id="ガチャ">ガチャ</h2>
 <ul>
   <li>Zガンダム3号機B型</li>
   <li>零式</li>
@@ -1025,280 +1049,4 @@
 <p>何がデカいのかを確認できる。</p>]]></content><author><name>makietan</name></author><category term="tech" /><summary type="html"><![CDATA[git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | grep blob | sort -k3 -n -r | head -n 5]]></summary></entry><entry><title type="html">ポケポケのデッキ供養：ヨワシ</title><link href="https://makietan.github.io/game/pokemon/2026/12/16/report.html" rel="alternate" type="text/html" title="ポケポケのデッキ供養：ヨワシ" /><published>2026-12-16T00:00:00+09:00</published><updated>2026-12-16T00:00:00+09:00</updated><id>https://makietan.github.io/game/pokemon/2026/12/16/report</id><content type="html" xml:base="https://makietan.github.io/game/pokemon/2026/12/16/report.html"><![CDATA[<blockquote class="twitter-tweet tw-align-center"><p lang="ja" dir="ltr">供養 <a href="https://x.com/hashtag/%E3%83%9D%E3%82%B1%E3%83%9D%E3%82%B1?src=hash&amp;ref_src=twsrc%5Etfw">#ポケポケ</a> <a href="https://t.co/PplSx6L8EW">pic.twitter.com/PplSx6L8EW</a></p>&mdash; まきえたん☘️🥦 (@makietanX) <a href="https://x.com/makietanX/status/2039594473328660737?ref_src=twsrc%5Etfw">April 2, 2026</a></blockquote>
 <script async="" src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
-<p>だいぶ前だけどメモとして。</p>]]></content><author><name>makietan</name></author><category term="game" /><category term="pokemon" /><summary type="html"><![CDATA[供養 #ポケポケ pic.twitter.com/PplSx6L8EW&mdash; まきえたん☘️🥦 (@makietanX) April 2, 2026]]></summary></entry><entry><title type="html">クリスマスに餃子の王将へ行きたくなる曲を作ってみる</title><link href="https://makietan.github.io/music/2026/12/15/report.html" rel="alternate" type="text/html" title="クリスマスに餃子の王将へ行きたくなる曲を作ってみる" /><published>2026-12-15T00:00:00+09:00</published><updated>2026-12-15T00:00:00+09:00</updated><id>https://makietan.github.io/music/2026/12/15/report</id><content type="html" xml:base="https://makietan.github.io/music/2026/12/15/report.html"><![CDATA[<h2 id="聖夜のパリパリ餃子">聖夜のパリパリ餃子</h2>
-
-<audio id="audioPlayer" controls="" class="w-full mb-4">
-<source src="/assets/music/2026-12-15/聖夜のパリパリ餃子.mp3" type="audio/mpeg" />
-Your browser does not support the audio element.
-</audio>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**聖夜のパリパリ餃子**
-
-イルミネーションが 街を包み込む
-高いディナーなんて 誰も望んでない
-寒い夜にこそ 欲しいものがある
-お腹の底から 温まりたいんだ
-
-気取った笑顔は ここにはいらない
-もっと自由に 楽しめばいいのさ
-
-クリスマス 餃子へ行こう
-王将の 味を求めて
-パリパリの 幸せ包んで
-ニンニクの 笑顔が弾ける
-最高の メリークリスマス
-ここでしか 味わえないよ
-
-あつあつの皿が 運ばれてくるよ
-香ばしい匂い 僕らを誘ってる
-誰の目も気にせず 頬張ればいいさ
-これが僕たちの 特別な夜さ
-
-シャンパンよりも ビールが似合うね
-今夜の主役は これで決まりさ
-
-クリスマス 餃子へ行こう
-王将の 味を求めて
-パリパリの 幸せ包んで
-ニンニクの 笑顔が弾ける
-最高の メリークリスマス
-ここでしか 味わえないよ
-
-外は雪が 降り始めても
-ここには 変わらない温もりがある
-大切な人と 囲むテーブル
-それだけで 充分すぎるほどさ
-
-クリスマス 餃子へ行こう
-王将の 味を求めて
-パリパリの 幸せ包んで
-ニンニクの 笑顔が弾ける
-最高の メリークリスマス
-ここでしか 味わえないよ
-さあ 飛び込もうよ
-僕らの 王将へ
-
-ラララ 餃子の王将へ
-最高の クリスマスを
-みんなで 楽しもうよ
-お腹も 心も満たされる
-</code></pre></div></div>
-
-<h2 id="聖夜250円の魔法">聖夜、250円の魔法</h2>
-
-<audio id="audioPlayer" controls="" class="w-full mb-4">
-<source src="/assets/music/2026-12-15/聖夜、250円の魔法.mp3" type="audio/mpeg" />
-Your browser does not support the audio element.
-</audio>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**聖夜、250円の魔法**
-
-寒い夜の行列 街は煌めいて
-だけど僕らの視線は 鉄板の上
-ニンニクの香りが 風に踊りだす
-今夜は特別 創業祭の夜だぜ
-250円の 輝くチケット
-それを求めて 誰もが目をギラつかせる
-クリスマスなんて 忘れて飛び込めよ
-黄金の焼き色が 最高のプレゼントだ
-
-高鳴る鼓動が 止まらないぜ
-中華鍋の音が 響き渡る
-聖なる夜に 奇跡を起こそう
-さあ叫べ 声の限りに！
-
-クリスマスは餃子の王将へ行け！
-あつあつの餃子が 僕らを待ってる
-創業祭の熱気で 冬を吹き飛ばせ
-250円の割引券を 掴み取るんだ！
-OH OH 王将！ 聖夜の奇跡
-パリパリの羽根が 夢を乗せて飛ぶ
-最高に美味い 最高の夜に
-みんなで笑顔に なろうぜ！
-
-タレにラー油を ひと回しすれば
-僕らの世界は さらに輝き出す
-チャーハンもラーメンも 最高の相棒だ
-今夜は贅沢に 限界まで食べようぜ
-隣の席でも 笑顔が弾けてる
-見知らぬ同士が 餃子で繋がる夜
-これこそが本当の 聖なる夜の魔法
-王将という名の 楽園がここにある！
-
-冷えた体も すぐに熱くなる
-この香りに包まれて 幸せを感じるんだ
-聖なる夜に 最高の乾杯を
-さあ行こう 遥かなる頂点へ！
-
-クリスマスは餃子の王将へ行け！
-あつあつの餃子が 僕らを待ってる
-創業祭の熱気で 冬を吹き飛ばせ
-250円の割引券を 掴み取るんだ！
-OH OH 王将！ 聖夜の奇跡
-パリパリの羽根が 夢を乗せて飛ぶ
-最高に美味い 最高の夜に
-みんなで笑顔に なろうぜ！
-
-OH OH 王将！ OH OH 王将！
-餃子を食べに行こう！
-創業祭の夜に！
-最高に熱い クリスマスだ！
-（メリー・餃子！）
-（メリー・王将！）
-Yeah! Wow! Let's go!
-王将へ行こうぜ！
-</code></pre></div></div>
-
-<h2 id="パリパリの羽根と聖なる夜">パリパリの羽根と聖なる夜</h2>
-
-<audio id="audioPlayer" controls="" class="w-full mb-4">
-<source src="/assets/music/2026-12-15/パリパリの羽根と聖なる夜.mp3" type="audio/mpeg" />
-Your browser does not support the audio element.
-</audio>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**パリパリの羽根と聖なる夜**
-
-(Ah... City light, winter night...)
-街の灯が 踊りだす夜に
-
-吐息が白く 溶けて消えていく
-誰もが急ぎ足の 聖なる夕暮れに
-ドレスアップした 街をすり抜けて
-僕らは特別な 秘密の場所へ向かう
-華やかなノイズを 背中で聞きながら
-胸の高鳴りだけが リズムを刻んでる
-
-予約なんて いらないのさ今夜は
-心を開いて 暖簾（のれん）をくぐれば
-湯気の中に広がる 輝くパラダイス
-最高の時間が 幕を開けるよ
-
-今夜は餃子の王将へ 行こうよ
-パリパリの羽根に 夢を閉じ込めて
-あつあつの奇跡を 頬張る瞬間に
-冷えた体も心も 溶けていくから
-創業祭の魔法に かけられた街で
-二人だけの乾杯を 響かせよう
-
-割引券を握りしめた 君の笑顔が
-どんなイルミネーションより 眩しいよ
-高級なディナーじゃなくても 構わない
-ここにしかない温もりが 確かにあるから
-ニンニクの香りに 包まれながら笑う
-こんな愛しい夜を ずっと探してた
-
-今夜は餃子の王将へ 行こうよ
-パリパリの羽根に 夢を閉じ込めて
-あつあつの奇跡を 頬張る瞬間に
-冷えた体も心も 溶けていくから
-特別な夜に 飾らない幸せを
-二人で分かち合おう どこまでも
-
-(Winter night, oh so warm...)
-餃子の王将で 過ごす聖なる夜
-ラララ... 最高のクリスマスさ
-(In the city light... good night.)
-</code></pre></div></div>
-
-<h2 id="パリパリの奇跡">パリパリの奇跡</h2>
-
-<audio id="audioPlayer" controls="" class="w-full mb-4">
-<source src="/assets/music/2026-12-15/パリパリの奇跡.mp3" type="audio/mpeg" />
-Your browser does not support the audio element.
-</audio>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**パリパリの奇跡**
-
-街に降り積もる 粉雪みたいに
-静かに心を 染めていく冷たさ
-特別な夜なのに 誰かといたいのに
-一人きりのイブ 溜息だけが響く
-そんな気分で 歩き出した道で
-ふと見えた灯り 誘うように光る
-
-餃子の王将で 過ごすクリスマスタイム
-街の灯りより 温かいこのサイン
-湯気とニンニクの 香りが満ちて
-心まで温まる 素敵な夜よ
-
-予約でいっぱいの 高級な店じゃなく
-いつもの場所が 特別になる瞬間
-500円ごとに チケットが舞い降りる
-サンタクロースより 嬉しいサプライズ
-君と分け合う パリパリの餃子
-この温もりだけが 真実みたいだ
-
-餃子の王将で 過ごすクリスマスタイム
-街の灯りより 温かいこのサイン
-湯気とニンニクの 香りが満ちて
-心まで温まる 素敵な夜よ
-
-クリスマスの夜は 王将で暖まろう
-あつあつの餃子 パリパリの奇跡
-（メリークリスマス… 餃子の王将…）
-（輝く夜を、ありがとう…）
-</code></pre></div></div>
-
-<h2 id="聖夜湯気を囲んで">聖夜、湯気を囲んで</h2>
-
-<audio id="audioPlayer" controls="" class="w-full mb-4">
-<source src="/assets/music/2026-12-15/聖夜、湯気を囲んで.mp3" type="audio/mpeg" />
-Your browser does not support the audio element.
-</audio>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**聖夜、湯気を囲んで**
-
-(La la la, Christmas time)
-きらめく街の角で
-(Gyoza, oh so good)
-君を待っているよ
-
-雪が舞い散る 聖なる夜に
-赤いマフラー なびかせて
-特別な場所へ 出かけよう
-お腹を空かせた 恋人たち
-
-きらめくイルミネーション 抜けて
-今夜の主役は 決まっているさ
-心もうきうき 止まらない
-さあ、扉を 開けよう!
-
-クリスマスは 餃子の王将へ行こう
-湯気が立ち上る 幸せの場所
-みんなで囲む あつあつの餃子
-笑顔が溢れる 聖なる夜さ
-500円で 250円のお得
-サンタも驚く 最高のプレゼント
-お腹いっぱい 夢もいっぱい
-王将で過ごす 最高の夜さ!
-
-カリッと焼けた 黄金の誘惑
-一口食べれば ほら笑顔になる
-炒飯も ラーメンも 勢揃いで
-クリスマスの宴を 盛り上げるよ
-
-クリスマスは 餃子の王将へ行こう
-湯気が立ち上る 幸せの場所
-みんなで囲む あつあつの餃子
-笑顔が溢れる 聖なる夜さ
-500円で 250円のお得
-サンタも驚く 最高のプレゼント
-お腹いっぱい 夢もいっぱい
-王将で過ごす 最高の夜さ!
-
-(Ho ho ho, Merry Christmas)
-大切な人と 過ごすこの時間
-何よりの 宝物だから
-温かい餃子が 心も温めるよ
-
-さあ、みんなで 餃子の王将へ!
-(Happy holidays, everyone)
-笑顔あふれる 最高の夜を!
-(Ousyou is the best!)
-</code></pre></div></div>
-
-<h2 id="まとめ">まとめ</h2>
-
-<p>うーん、いまいちな曲ばかりだなぁ</p>
-
-<p>まず、餃子の王将が言えてないのが致命的だわ</p>]]></content><author><name>makietan</name></author><category term="music" /><summary type="html"><![CDATA[聖夜のパリパリ餃子]]></summary></entry></feed>
+<p>だいぶ前だけどメモとして。</p>]]></content><author><name>makietan</name></author><category term="game" /><category term="pokemon" /><summary type="html"><![CDATA[供養 #ポケポケ pic.twitter.com/PplSx6L8EW&mdash; まきえたん☘️🥦 (@makietanX) April 2, 2026]]></summary></entry></feed>
